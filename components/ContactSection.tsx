@@ -1,0 +1,133 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Icon } from "@/components/ui/Icon";
+
+export function ContactSection() {
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitted(true);
+    event.currentTarget.reset();
+  }
+  
+  return (
+    <section id="contact" className="relative py-section overflow-hidden">
+      <div className="cta-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
+      
+      <div className="relative max-w-[1200px] mx-auto px-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <div className="lg:col-span-5 flex flex-col gap-lg">
+            <span className="font-caption text-caption-uppercase text-muted uppercase">
+              Start a Conversation
+            </span>
+            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
+              Have an Idea? Let&apos;s Build Something Exceptional.
+            </h2>
+            <p className="font-body text-body-md text-body text-pretty">
+              Share your project scope, timeline, or staff augmentation needs. Our engineering leads
+              will respond with a tailored technical approach.
+            </p>
+
+            <div className="bg-surface-card border border-hairline rounded-xl p-lg flex flex-col gap-base">
+              <div className="flex items-center gap-sm">
+                <Icon name="language" className="w-[20px] h-[20px] text-ink" />
+                <a
+                  href="https://www.2sglobal.co/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-sm text-body-strong hover:text-primary transition-colors duration-state-change"
+                >
+                    https://www.2sglobal.co/
+                </a>
+              </div>
+              <div className="flex items-center gap-sm">
+                <Icon name="public" className="w-[20px] h-[20px] text-ink" />
+                <span className="font-body text-body-sm text-body">
+                  India · USA · United Kingdom · UAE · Hong Kong · Bangladesh
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-surface-card border border-hairline rounded-xl p-xl">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-base">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-base">
+                <label className="flex flex-col gap-xs">
+                  <span className="font-body text-body-sm text-body-strong">Name</span>
+                  <input
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    className="h-[44px] px-base bg-canvas border border-hairline-strong focus:border-primary-glow focus:outline-none focus:ring-0 rounded-md font-body text-body-md text-body-strong placeholder:text-muted-soft"
+                  />
+                </label>
+                <label className="flex flex-col gap-xs">
+                  <span className="font-body text-body-sm text-body-strong">Email</span>
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="name@company.com"
+                    className="h-[44px] px-base bg-canvas border border-hairline-strong focus:border-primary-glow focus:outline-none focus:ring-0 rounded-md font-body text-body-md text-body-strong placeholder:text-muted-soft"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-base">
+                <label className="flex flex-col gap-xs">
+                  <span className="font-body text-body-sm text-body-strong">Phone</span>
+                  <input
+                    name="phone"
+                    type="tel"
+                    placeholder="+1 (555) 000-0000"
+                    className="h-[44px] px-base bg-canvas border border-hairline-strong focus:border-primary-glow focus:outline-none focus:ring-0 rounded-md font-body text-body-md text-body-strong placeholder:text-muted-soft"
+                  />
+                </label>
+                <label className="flex flex-col gap-xs">
+                  <span className="font-body text-body-sm text-body-strong">Company</span>
+                  <input
+                    name="company"
+                    type="text"
+                    placeholder="Company or organization"
+                    className="h-[44px] px-base bg-canvas border border-hairline-strong focus:border-primary-glow focus:outline-none focus:ring-0 rounded-md font-body text-body-md text-body-strong placeholder:text-muted-soft"
+                  />
+                </label>
+              </div>
+
+              <label className="flex flex-col gap-xs">
+                <span className="font-body text-body-sm text-body-strong">
+                  Project Requirements
+                </span>
+                <textarea
+                  name="requirements"
+                  rows={4}
+                  required
+                  placeholder="Tell us about your software goals, target platforms, or timeline..."
+                  className="p-base bg-canvas border border-hairline-strong focus:border-primary-glow focus:outline-none focus:ring-0 rounded-md font-body text-body-md text-body-strong placeholder:text-muted-soft"
+                />
+              </label>
+
+              <div className="flex flex-wrap items-center justify-between gap-base pt-xs">
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-xs h-[40px] px-md bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-md transition-colors duration-state-change ease-state-change"
+                >
+                  <span>Submit Inquiry</span>
+                  <Icon name="arrow_forward" className="w-[18px] h-[18px]" />
+                </button>
+                {submitted ? (
+                  <span className="font-body text-body-sm text-semantic-success" role="status">
+                    Inquiry received. Our team will follow up shortly.
+                  </span>
+                ) : null}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
