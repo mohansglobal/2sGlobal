@@ -7,18 +7,18 @@ export function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
           <div className="lg:col-span-5 flex flex-col gap-base">
             <span className="font-caption text-caption-uppercase text-muted uppercase">
-              About Us
+              Who We Are
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Technology That Creates Meaningful Business Impact.
+              Engineering Clarity for Complex Business Operations.
             </h2>
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-lg">
             <p className="font-body text-body-md text-body text-pretty">
-              2S Global Technologies Ltd. is a global digital transformation and software
-              engineering partner. We collaborate with enterprises and high-growth organizations to
-              architect scalable applications, streamline complex operations, and accelerate digital
+              2S Global Technologies Ltd. is an international software engineering and digital
+              advisory firm. We work alongside founders, product leaders, and enterprise teams to
+              replace fragmented tools with dependable, scalable software built for long-term
               growth.
             </p>
 

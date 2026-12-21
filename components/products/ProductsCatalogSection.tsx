@@ -45,7 +45,7 @@ export function ProductsCatalogSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`px-base py-xs rounded-md font-button text-button transition-colors duration-state-change cursor-pointer ${
+                  className={`px-base py-xs rounded-pill font-button text-button transition-colors duration-state-change cursor-pointer ${
                     isActive
                       ? "bg-primary text-on-primary"
                       : "bg-surface-card text-body hover:text-ink border border-hairline"
@@ -62,9 +62,12 @@ export function ProductsCatalogSection() {
           {visibleProducts.map((product, index) => (
             <article
               key={product.id}
-              className="bg-surface-card border border-hairline hover:border-hairline-strong rounded-xl overflow-hidden flex flex-col transition-colors duration-state-change"
+              className="group bg-surface-card border border-hairline hover:border-hairline-strong rounded-xl overflow-hidden flex flex-col transition-colors duration-state-change"
             >
-              <div className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden">
+              <Link
+                href={`/products/${product.id}`}
+                className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden block"
+              >
                 <MediaPreview
                   src={product.imageSrc}
                   alt={product.imageAlt}
@@ -72,20 +75,27 @@ export function ProductsCatalogSection() {
                   priority={index < 3}
                   fallbackLabel={product.title}
                 />
-              </div>
+              </Link>
               <div className="p-lg flex flex-col justify-between gap-base flex-1">
                 <div className="flex flex-col gap-xxs">
                   <span className="font-caption text-caption-uppercase text-primary uppercase">
                     {product.categoryLabel}
                   </span>
-                  <h2 className="font-title text-title-md text-ink">{product.title}</h2>
+                  <h2 className="font-title text-title-md text-ink">
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="hover:text-primary transition-colors duration-state-change"
+                    >
+                      {product.title}
+                    </Link>
+                  </h2>
                   <p className="font-body text-body-sm text-body">{product.description}</p>
                 </div>
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-xs font-button text-button text-ink hover:text-primary transition-colors duration-state-change"
+                  href={`/products/${product.id}`}
+                  className="inline-flex items-center gap-xs font-button text-button text-ink hover:text-primary transition-colors duration-state-change self-start"
                 >
-                  <span>View Project</span>
+                  <span>View Details</span>
                   <Icon name="arrow_outward" className="w-icon-sm h-icon-sm" />
                 </Link>
               </div>

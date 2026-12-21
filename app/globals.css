@@ -264,11 +264,11 @@
 
   /* Buttons & Links */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-xs h-control px-md bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-md transition-colors duration-state-change ease-state-change;
+    @apply inline-flex items-center justify-center gap-xs h-control px-lg bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-pill transition-colors duration-state-change ease-state-change;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-xs h-control px-md bg-surface-card-elevated hover:bg-surface-strong text-body-strong font-button text-button rounded-md border border-hairline-strong transition-colors duration-state-change;
+    @apply inline-flex items-center justify-center gap-xs h-control px-lg bg-surface-card-elevated hover:bg-surface-strong text-body-strong font-button text-button rounded-pill border border-hairline-strong transition-colors duration-state-change;
   }
 
   .btn-pill-light {
@@ -280,7 +280,7 @@
   }
 
   .btn-icon {
-    @apply inline-flex items-center justify-center w-control h-control bg-surface-card hover:bg-surface-card-elevated text-body-strong rounded-md border border-hairline-strong transition-colors duration-state-change;
+    @apply inline-flex items-center justify-center w-control h-control bg-surface-card hover:bg-surface-card-elevated text-body-strong rounded-full border border-hairline-strong transition-colors duration-state-change;
   }
 
   .btn-icon-circle {
@@ -334,4 +334,46 @@
     rgba(27, 107, 81, 0.1) 0%,
     rgba(255, 255, 255, 0) 70%
   );
+}
+
+/* Infinite Technology Carousel */
+@keyframes tech-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+
+.hub-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-group:hover .tech-marquee-track,
+.tech-marquee-group:hover .hub-marquee-track,
+.hub-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track,
+  .hub-marquee-track {
+    animation: none;
+  }
 }

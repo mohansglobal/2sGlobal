@@ -1,103 +1,87 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { Icon } from "@/components/ui/Icon";
-import { GLOBAL_HUBS } from "@/data/site-content";
+import { GLOBAL_HUBS, type GlobalHubItem } from "@/data/site-content";
 
-function getVisibleHubCount(width: number): number {
-  if (width >= 1024) return 3;
-  if (width >= 640) return 2;
-  return 1;
+function HubCard({ hub }: { hub: GlobalHubItem }) {
+  return (
+    <div className="group shrink-0 min-w-[230px] bg-surface-card hover:bg-canvas border border-hairline hover:border-primary/40 rounded-xl px-lg py-md flex items-center justify-between gap-base transition-all duration-300 ease-out hover:-translate-y-1">
+      <div className="flex items-center gap-sm">
+        <div className="transition-transform duration-300 ease-out group-hover:scale-105">
+          <CountryFlag code={hub.code} />
+        </div>
+        <div className="flex flex-col">
+          <span className="font-title text-title-sm text-ink">{hub.name}</span>
+          <span className="font-caption text-caption text-muted">Active Hub</span>
+        </div>
+      </div>
+
+      <span className="inline-flex items-center gap-xxs px-xs py-xxs rounded-xs bg-surface-card-elevated border border-hairline font-code text-code text-primary">
+        <span className="w-[6px] h-[6px] rounded-full bg-primary animate-pulse" aria-hidden="true" />
+        {hub.code}
+      </span>
+    </div>
+  );
 }
 
 export function GlobalPresenceSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [hubIndex, setHubIndex] = useState(0);
-  const [maxIndex, setMaxIndex] = useState(() => Math.max(0, GLOBAL_HUBS.length - 3));
-  const [translateX, setTranslateX] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const syncLayout = useCallback((targetIndex: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const visible = getVisibleHubCount(window.innerWidth);
-    const nextMaxIndex = Math.max(0, GLOBAL_HUBS.length - visible);
-    const clampedIndex = Math.max(0, Math.min(targetIndex, nextMaxIndex));
-
-    const firstSlide = track.children[0] as HTMLElement | undefined;
-    const secondSlide = track.children[1] as HTMLElement | undefined;
-    const stepWidth =
-      firstSlide && secondSlide
-        ? secondSlide.offsetLeft - firstSlide.offsetLeft
-        : firstSlide
-          ? firstSlide.offsetWidth + 48
-          : 0;
-
-    setMaxIndex(nextMaxIndex);
-    setHubIndex(clampedIndex);
-    setTranslateX(clampedIndex * stepWidth);
-  }, []);
-
-
-
-  useEffect(() => {
-    const handleResize = () => syncLayout(hubIndex);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [hubIndex, syncLayout]);
-
-
+  // Repeat the 6 hubs twice per half so the seamless -50% loop spans past wide viewports.
+  const halfTrackHubs = [...GLOBAL_HUBS, ...GLOBAL_HUBS];
 
   return (
-    <section id="global-presence" className="py-section border-b border-hairline">
+    <section id="global-presence" className="py-section border-b border-hairline overflow-hidden">
       <div className="max-w-container mx-auto px-lg">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xxl">
           <div className="flex flex-col gap-sm max-w-2xl">
             <span className="font-caption text-caption-uppercase text-muted uppercase">
-              Global Presence
+              International Footprint
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Six International Countries. One Engineering Standard.
+              Six Countries. Unified Engineering Quality.
             </h2>
           </div>
 
-          <div className="flex items-center gap-xs shrink-0">
-            <button
-              type="button"
-              aria-label="Previous country hubs"
-              disabled={hubIndex <= 0}
-              onClick={() => syncLayout(hubIndex - 1)}
-              className="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-card hover:bg-surface-card-elevated disabled:opacity-45 disabled:pointer-events-none border border-hairline-strong text-ink transition-colors duration-state-change"
-            >
-              <Icon name="arrow_back" className="w-[20px] h-[20px]" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next country hubs"
-              disabled={hubIndex >= maxIndex}
-              onClick={() => syncLayout(hubIndex + 1)}
-              className="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-card hover:bg-surface-card-elevated disabled:opacity-45 disabled:pointer-events-none border border-hairline-strong text-ink transition-colors duration-state-change"
-            >
-              <Icon name="arrow_forward" className="w-[20px] h-[20px]" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsPaused((prev) => !prev)}
+            aria-pressed={isPaused}
+            className="inline-flex items-center gap-xs h-[36px] px-base rounded-pill bg-surface-card hover:bg-surface-card-elevated border border-hairline-strong font-caption text-caption text-ink transition-colors duration-state-change self-start md:self-auto shrink-0 cursor-pointer"
+          >
+            <span
+              className={`w-[7px] h-[7px] rounded-full ${
+                isPaused ? "bg-muted" : "bg-primary animate-pulse"
+              }`}
+              aria-hidden="true"
+            />
+            <span>{isPaused ? "Paused · Resume" : "Live Orbit · Pause"}</span>
+          </button>
         </div>
 
-
-        <div className="overflow-hidden">
+        <div className="tech-marquee-group relative overflow-hidden py-xs">
+          {/* Soft edge fade masks */}
           <div
-            ref={trackRef}
-            style={{ transform: `translateX(-${translateX}px)` }}
-            className="flex items-center gap-xxl transition-transform duration-surface-enter ease-surface-enter"
-          >
-            {GLOBAL_HUBS.map((hub) => (
-              <div key={hub.code} className="shrink-0 flex items-center gap-sm">
-                <CountryFlag code={hub.code} />
-                <span className="font-title text-title-sm text-ink">{hub.name}</span>
-              </div>
-            ))}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-xl sm:w-xxl z-10 bg-gradient-to-r from-canvas to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-xl sm:w-xxl z-10 bg-gradient-to-l from-canvas to-transparent"
+          />
+
+          <div className={`hub-marquee-track ${isPaused ? "hub-marquee-paused" : ""}`}>
+            <div className="flex items-center gap-lg pr-lg shrink-0">
+              {halfTrackHubs.map((hub, idx) => (
+                <HubCard key={`${hub.code}-a-${idx}`} hub={hub} />
+              ))}
+            </div>
+            <div className="flex items-center gap-lg pr-lg shrink-0" aria-hidden="true">
+              {halfTrackHubs.map((hub, idx) => (
+                <HubCard key={`${hub.code}-b-${idx}`} hub={hub} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

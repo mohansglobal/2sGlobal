@@ -10,15 +10,15 @@ export function ProductsSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xxl">
           <div className="flex flex-col gap-sm max-w-2xl">
             <span className="font-caption text-caption-uppercase text-muted uppercase">
-              Products &amp; Solutions
+              Product Portfolio
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Purpose-Built Platforms Deployed Across Industries
+              Software Platforms Proven in Production
             </h2>
           </div>
           <p className="font-body text-body-sm text-body max-w-sm">
-            14 proprietary software products spanning healthcare, commerce, logistics, and
-            enterprise operations.
+            Fourteen proprietary applications powering healthcare clinics, retail networks,
+            logistics, and enterprise teams.
           </p>
         </div>
 
@@ -27,20 +27,30 @@ export function ProductsSection() {
           {FEATURED_PRODUCTS.map((product) => (
             <article
               key={product.title}
-              className="bg-surface-card border border-hairline rounded-xl overflow-hidden flex flex-col"
+              className="group bg-surface-card border border-hairline hover:border-hairline-strong rounded-xl overflow-hidden flex flex-col transition-colors duration-state-change"
             >
-              <div className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden">
+              <Link
+                href={`/products/${product.id}`}
+                className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden block"
+              >
                 <MediaPreview
                   src={product.imageSrc}
                   alt={product.imageAlt}
                   sizes="(max-width: 768px) 100vw, 560px"
                   fallbackLabel={product.title}
                 />
-              </div>
+              </Link>
               <div className="p-xl flex flex-col justify-between gap-base flex-1">
                 <div className="flex flex-col gap-xs">
                   <div className="flex items-center justify-between gap-sm">
-                    <h3 className="font-title text-title-md text-ink">{product.title}</h3>
+                    <h3 className="font-title text-title-md text-ink">
+                      <Link
+                        href={`/products/${product.id}`}
+                        className="hover:text-primary transition-colors duration-state-change"
+                      >
+                        {product.title}
+                      </Link>
+                    </h3>
                     <span className="font-caption text-caption text-muted">
                       {product.category}
                     </span>
@@ -48,10 +58,10 @@ export function ProductsSection() {
                   <p className="font-body text-body-sm text-body">{product.description}</p>
                 </div>
                 <Link
-                  href="#contact"
-                  className="inline-flex items-center gap-xs font-button text-button text-ink hover:text-accent-cyan transition-colors duration-state-change"
+                  href={`/products/${product.id}`}
+                  className="inline-flex items-center gap-xs font-button text-button text-ink hover:text-accent-cyan transition-colors duration-state-change self-start"
                 >
-                  <span>View Project</span>
+                  <span>View Details</span>
                   <Icon name="arrow_outward" className="w-[16px] h-[16px]" />
                 </Link>
               </div>
@@ -64,19 +74,29 @@ export function ProductsSection() {
           {PORTFOLIO_PRODUCTS.map((product) => (
             <article
               key={product.title}
-              className="bg-surface-card border border-hairline hover:border-hairline-strong rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change"
+              className="group bg-surface-card border border-hairline hover:border-hairline-strong rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change"
             >
-              <div className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden">
+              <Link
+                href={`/products/${product.id}`}
+                className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden block"
+              >
                 <MediaPreview
                   src={product.imageSrc}
                   alt={product.imageAlt}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 220px"
                   fallbackLabel={product.title}
                 />
-              </div>
+              </Link>
               <div className="p-md flex flex-col justify-between gap-base flex-1">
                 <div className="flex flex-col gap-xs">
-                  <h3 className="font-title text-title-sm text-ink">{product.title}</h3>
+                  <h3 className="font-title text-title-sm text-ink">
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="hover:text-primary transition-colors duration-state-change"
+                    >
+                      {product.title}
+                    </Link>
+                  </h3>
                   <p
                     className={`font-body text-body-sm text-body ${
                       product.balanceDescription ? "text-balance" : ""
@@ -86,10 +106,10 @@ export function ProductsSection() {
                   </p>
                 </div>
                 <Link
-                  href="#contact"
-                  className="inline-flex items-center gap-xs font-button text-button text-body-strong hover:text-accent-cyan"
+                  href={`/products/${product.id}`}
+                  className="inline-flex items-center gap-xs font-button text-button text-body-strong hover:text-accent-cyan self-start"
                 >
-                  <span>View Project</span>
+                  <span>Explore Product</span>
                   <Icon name="arrow_outward" className="w-[16px] h-[16px]" />
                 </Link>
               </div>

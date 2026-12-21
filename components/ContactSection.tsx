@@ -20,14 +20,14 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
           <div className="lg:col-span-5 flex flex-col gap-lg">
             <span className="font-caption text-caption-uppercase text-muted uppercase">
-              Start a Conversation
+              Project Inquiry
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Have an Idea? Let&apos;s Build Something Exceptional.
+              Ready to Modernize Your Systems? Let&apos;s Plan Your Build.
             </h2>
             <p className="font-body text-body-md text-body text-pretty">
-              Share your project scope, timeline, or staff augmentation needs. Our engineering leads
-              will respond with a tailored technical approach.
+              Tell us about your software roadmap, operational bottlenecks, or team expansion goals.
+              An engineering lead will reply with next steps.
             </p>
 
             <div className="bg-surface-card border border-hairline rounded-xl p-lg flex flex-col gap-base">
@@ -45,7 +45,7 @@ export function ContactSection() {
               <div className="flex items-center gap-sm">
                 <Icon name="public" className="w-[20px] h-[20px] text-ink" />
                 <span className="font-body text-body-sm text-body">
-                  India · USA · United Kingdom · UAE · Hong Kong · Bangladesh
+                  USA · UK · India · UAE · Hong Kong · Bangladesh
                 </span>
               </div>
             </div>
@@ -113,14 +113,15 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center justify-between gap-base pt-xs">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-xs h-[40px] px-md bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-md transition-colors duration-state-change ease-state-change"
+                  className="inline-flex items-center justify-center gap-xs h-[44px] px-lg bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-pill transition-colors duration-state-change ease-state-change cursor-pointer"
                 >
-                  <span>Submit Inquiry</span>
+                  <span>Send Message</span>
                   <Icon name="arrow_forward" className="w-[18px] h-[18px]" />
                 </button>
                 {submitted ? (
                   <span className="font-body text-body-sm text-semantic-success" role="status">
-                    Inquiry received. Our team will follow up shortly.
+                    Thank you — your brief has been received and an engineering lead will reach out
+                    shortly.
                   </span>
                 ) : null}
               </div>

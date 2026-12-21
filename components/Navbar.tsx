@@ -42,8 +42,11 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-sm shrink-0">
+          <Link href="/hire-us" className="hidden sm:inline-flex btn-secondary">
+            <span>Hire Us</span>
+          </Link>
           <Link href={ctaHref} className="hidden sm:inline-flex btn-primary">
-            <span>Let&apos;s Talk</span>
+            <span>Book a Call</span>
           </Link>
 
           <button
@@ -85,13 +88,22 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href={ctaHref}
-              onClick={() => setMobileMenuOpen(false)}
-              className="btn-primary mt-xs"
-            >
-              Let&apos;s Talk
-            </Link>
+            <div className="flex flex-col gap-xs mt-xs">
+              <Link
+                href="/hire-us"
+                onClick={() => setMobileMenuOpen(false)}
+                className="btn-secondary"
+              >
+                Hire Us
+              </Link>
+              <Link
+                href={ctaHref}
+                onClick={() => setMobileMenuOpen(false)}
+                className="btn-primary"
+              >
+                Book a Call
+              </Link>
+            </div>
           </nav>
         </div>
       ) : null}

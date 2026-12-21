@@ -19,7 +19,7 @@ export function AboutOverviewSection() {
                 About 2S Global Technologies
               </span>
               <h1 className="font-display text-display-xl-mobile md:text-display-xl text-ink text-balance">
-                Innovate. Automate. Elevate.
+                Built to Scale. Engineered to Last.
               </h1>
               <p className="font-body text-body-md text-body max-w-prose text-pretty">
                 Headquartered in New Jersey, USA, we are a digital transformation partner

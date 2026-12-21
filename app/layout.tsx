@@ -17,9 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "2S Global Technologies Ltd. — Innovate. Automate. Elevate.",
+  title: "2S Global Technologies Ltd. — Enterprise Software, ERP & Applied AI",
   description:
-    "2S Global Technologies Ltd. is a global digital transformation and software engineering partner delivering custom software, ERP applications, and AI-powered automation.",
+    "2S Global Technologies Ltd. builds custom software platforms, enterprise ERP systems, commerce engines, and applied AI workflows across six global engineering hubs.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

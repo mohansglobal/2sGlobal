@@ -6,11 +6,11 @@ export function Footer() {
     <footer className="bg-canvas border-t border-hairline py-xxl">
       <div className="container-page">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-xl pb-xl border-b border-hairline">
-          <div className="lg:col-span-2 flex flex-col gap-base">
-            <BrandLogo label="2S Global Technologies Ltd." />
+          <div className="lg:col-span-2 flex flex-col items-start gap-base">
+            <BrandLogo className="h-[38px] w-auto object-contain" />
             <p className="font-body text-body-sm text-body max-w-sm">
-              Innovate. Automate. Elevate. Global IT services, custom enterprise software, and
-              AI-driven digital transformation.
+              Precision enterprise software, custom ERP platforms, and applied AI built across six
+              global engineering hubs.
             </p>
           </div>
 
@@ -22,11 +22,14 @@ export function Footer() {
             <Link href="/about" className="font-body text-body-sm text-body hover:text-ink">
               About
             </Link>
-            <Link href="/products" className="font-body text-body-sm text-body hover:text-ink">
+            {/* <Link href="/products" className="font-body text-body-sm text-body hover:text-ink">
               Products
             </Link>
             <Link href="/case-studies" className="font-body text-body-sm text-body hover:text-ink">
               Case Studies
+            </Link> */}
+            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
+              Services
             </Link>
             <Link href="/team" className="font-body text-body-sm text-body hover:text-ink">
               Our Team
@@ -53,12 +56,15 @@ export function Footer() {
             <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
               Staff Augmentation
             </Link>
+            <Link href="/hire-us" className="font-body text-body-sm text-body hover:text-ink">
+              Hire Dedicated Talent
+            </Link>
           </div>
 
           <div className="flex flex-col gap-sm">
             <h4 className="font-title text-title-sm text-ink">Global Hubs</h4>
-            <span className="font-body text-body-sm text-body">India &amp; Bangladesh</span>
             <span className="font-body text-body-sm text-body">USA &amp; United Kingdom</span>
+            <span className="font-body text-body-sm text-body">India &amp; Bangladesh</span>
             <span className="font-body text-body-sm text-body">UAE &amp; Hong Kong</span>
             <Link
               href="/contact"

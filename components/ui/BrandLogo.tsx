@@ -1,16 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
+import brandLogoImg from "@/app/assets/icon.png";
 
 interface BrandLogoProps {
-  label?: string;
+  className?: string;
 }
 
-export function BrandLogo({ label = "2S Global Technologies" }: BrandLogoProps) {
+export function BrandLogo({ className = "h-[34px] sm:h-[38px] w-auto object-contain" }: BrandLogoProps) {
   return (
-    <Link href="/#home" className="flex items-center gap-sm shrink-0">
-      <span className="w-brand-mark h-brand-mark rounded-sm bg-primary flex items-center justify-center font-code text-code text-on-primary">
-        2S
-      </span>
-      <span className="font-title text-title-sm text-ink">{label}</span>
+    <Link
+      href="/#home"
+      aria-label="2S Global Technologies Home"
+      className="inline-flex items-center shrink-0"
+    >
+      <Image
+        src={brandLogoImg}
+        alt="2S Global Technologies"
+        loading="eager"
+        className={className}
+      />
     </Link>
   );
 }

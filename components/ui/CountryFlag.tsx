@@ -7,9 +7,9 @@ interface CountryFlagProps {
 }
 
 const FLAG_COMPONENTS: Record<CountryCode, FlagComponent> = {
-  IN,
   US,
   GB,
+  IN,
   AE,
   HK,
   BD,

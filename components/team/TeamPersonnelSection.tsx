@@ -43,7 +43,7 @@ export function TeamPersonnelSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`px-base py-xs rounded-md font-button text-button transition-colors duration-state-change cursor-pointer ${isActive
+                  className={`px-base py-xs rounded-pill font-button text-button transition-colors duration-state-change cursor-pointer ${isActive
                       ? "bg-primary text-on-primary"
                       : "bg-surface-card text-body hover:text-ink border border-hairline"
                     }`}

@@ -31,12 +31,13 @@ export function HeroSection() {
 
 
             <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-dark text-balance">
-              We Engineer Digital Experiences That Move Businesses Forward.
+              Purpose-Built Software &amp; AI Systems for Modern Enterprises.
             </h1>
 
             <p className="font-body text-body-md text-on-dark max-w-xl text-pretty">
-              From custom software and enterprise applications to AI-powered automation, we help
-              businesses transform ideas into scalable digital solutions.
+              2S Global Technologies partners with growing organizations to architect resilient web
+              and mobile platforms, modernize ERP operations, and embed practical AI into everyday
+              workflows.
             </p>
               
             <div className="flex flex-wrap items-center gap-sm pt-xs">
@@ -44,12 +45,12 @@ export function HeroSection() {
                 href="#contact"
                 className="inline-flex items-center justify-center gap-xs h-[44px] px-lg bg-canvas hover:bg-surface-card-elevated text-ink font-button text-button rounded-pill transition-colors duration-state-change"
               >
-                <span>Start a Project</span>
+                <span>Start Your Build</span>
               </Link>
 
               <Link
-                href="#products"
-                aria-label="Explore Our Work"
+                href="#services"
+                aria-label="Explore Services"
                 className="inline-flex items-center justify-center w-[44px] h-[44px] bg-canvas hover:bg-surface-card-elevated text-ink rounded-full transition-colors duration-state-change"
               >
                 <Icon name="arrow_outward" className="w-[20px] h-[20px]" />
@@ -64,17 +65,17 @@ export function HeroSection() {
               <div className="col-span-8 flex flex-col items-start gap-sm">
                 <div className="flex flex-col gap-xxs">
                   <h2 className="font-title text-title-sm text-ink">
-                    Enterprise AI &amp; Software
+                    Custom ERP &amp; Applied AI
                   </h2>
                   <p className="font-body text-body-sm text-body">
-                    Scalable custom platforms, ERP systems, and intelligent automation.
+                    Unified operational platforms, workflow automation, and cloud-ready systems.
                   </p>
                 </div>
                 <Link
                   href="#services"
                   className="inline-flex items-center gap-xs h-[32px] px-base bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-pill transition-colors duration-state-change"
                 >
-                  <span>Learn More</span>
+                  <span>Explore Services</span>
                 </Link>
               </div>
               <div className="relative col-span-4 aspect-square rounded-lg overflow-hidden bg-surface-card border border-hairline">
@@ -91,14 +92,14 @@ export function HeroSection() {
               <div className="bg-canvas rounded-xl p-md border border-hairline flex flex-col justify-between gap-base">
                 <div className="flex items-center justify-between">
                   <Icon name="public" className="w-[20px] h-[20px] text-primary" />
-                  <span className="font-code text-code text-muted">GLOBAL</span>
+                  <span className="font-code text-code text-muted">DELIVERY</span>
                 </div>
                 <div className="flex flex-col gap-xxs">
                   <span className="font-display text-display-sm text-ink tabular-nums">
                     6 Countries
                   </span>
                   <span className="font-caption text-caption text-body">
-                    IN · US · UK · AE · HK · BD
+                    US · UK · IN · AE · HK · BD
                   </span>
                 </div>
               </div>
@@ -109,8 +110,8 @@ export function HeroSection() {
                   <Icon name="deployed_code" className="w-[20px] h-[20px] text-primary" />
                 </div>
                 <div className="flex flex-col gap-xxs">
-                  <span className="font-title text-title-sm text-ink">Live Products</span>
-                  <span className="font-caption text-caption text-body">8 Core Practices</span>
+                  <span className="font-title text-title-sm text-ink">Live Platforms</span>
+                  <span className="font-caption text-caption text-body">8 Engineering Practices</span>
                 </div>
               </div>
             </div>

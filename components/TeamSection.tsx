@@ -9,14 +9,14 @@ export function TeamSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
           <div className="lg:col-span-5 flex flex-col gap-sm">
             <span className="font-caption text-caption-uppercase text-muted uppercase">
-              Our Team
+              People &amp; Practice
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Leadership &amp; Engineering Practice
+              Cross-Disciplinary Teams Built to Deliver
             </h2>
             <p className="font-body text-body-sm text-body">
-              Multidisciplinary teams across software architecture, AI engineering, product design,
-              and cloud operations.
+              Architects, product engineers, AI specialists, and delivery leads collaborating across
+              six international hubs.
             </p>
           </div>
 
@@ -42,18 +42,18 @@ export function TeamSection() {
               Client Partnerships
             </span>
             <h3 className="font-display text-display-sm text-ink">
-              Built on Long-Term Engineering Trust
+              Long-Term Delivery Backed by Real Outcomes
             </h3>
             <p className="font-body text-body-sm text-body">
-              Verified client testimonials and leadership profiles from 2sglobal.co connect
-              directly here—keeping every partner attribution 100% authentic.
+              Connect with our delivery directors for client references, architecture walkthroughs,
+              and engagement details tailored to your sector.
             </p>
           </div>
           <Link
             href="#contact"
-            className="inline-flex items-center justify-center gap-xs h-[40px] px-md bg-surface-card-elevated hover:bg-surface-strong text-body-strong font-button text-button rounded-md border border-hairline-strong shrink-0 transition-colors duration-state-change"
+            className="inline-flex items-center justify-center gap-xs h-[40px] px-lg bg-surface-card-elevated hover:bg-surface-strong text-body-strong font-button text-button rounded-pill border border-hairline-strong shrink-0 transition-colors duration-state-change"
           >
-            <span>Request References</span>
+            <span>Request Client References</span>
             <Icon name="arrow_forward" className="w-[16px] h-[16px]" />
           </Link>
         </div>
