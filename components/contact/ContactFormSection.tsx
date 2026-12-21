@@ -85,8 +85,8 @@ export function ContactFormSection({
             {/* Country Flag Selector */}
             <div
               role="radiogroup"
-              aria-label="Select regional office"
-              className="grid grid-cols-3 sm:grid-cols-6 gap-xs"
+              aria-label="Select country or regional office"
+              className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-xs"
             >
               {CONTACT_HUBS.map((hub) => {
                 const isSelected = hub.id === selectedHubId;

@@ -6,7 +6,7 @@ interface BrandLogoProps {
   className?: string;
 }
 
-export function BrandLogo({ className = "h-[34px] sm:h-[38px] w-auto object-contain" }: BrandLogoProps) {
+export function BrandLogo({ className = "h-[50px] sm:h-[58px] w-auto object-contain" }: BrandLogoProps) {
   return (
     <Link
       href="/#home"

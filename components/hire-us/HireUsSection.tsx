@@ -144,21 +144,21 @@ export function HireUsSection() {
                   </div>
                 </div>
 
-                {/* Bottom Wide Bento Tile: 6 Global Hubs Flag Strip */}
+                {/* Bottom Wide Bento Tile: 11 Global Hubs Flag Strip */}
                 <div className="col-span-2 bg-canvas rounded-xl p-md border border-hairline flex flex-wrap items-center justify-between gap-base">
-                  <div className="flex flex-col gap-xs">
+                  <div className="flex flex-col gap-xs min-w-0 flex-1">
                     <div className="flex items-center gap-xs">
                       <span className="font-title text-title-sm text-ink">
-                        6 Global Delivery Hubs
+                        11 Global Delivery Hubs
                       </span>
                       {/* <span className="font-code text-code text-primary">TIME-ZONE SYNC</span> */}
                     </div>
-                    <div className="flex items-center gap-xs">
+                    <div className="flex flex-wrap items-center gap-xs">
                       {GLOBAL_HUBS.map((hub) => (
                         <CountryFlag
                           key={hub.code}
                           code={hub.code}
-                          className="w-[28px] h-[19px]"
+                          className="w-[24px] h-[16px]"
                         />
                       ))}
                     </div>

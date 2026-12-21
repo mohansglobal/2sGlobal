@@ -16,7 +16,7 @@ export function TeamSection() {
             </h2>
             <p className="font-body text-body-sm text-body">
               Architects, product engineers, AI specialists, and delivery leads collaborating across
-              six international hubs.
+              11 international markets.
             </p>
           </div>
 

@@ -64,13 +64,13 @@ const config: Config = {
       },
 
       fontFamily: {
-        display: ["var(--font-inter)", "sans-serif"],
-        title: ["var(--font-inter)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
-        caption: ["var(--font-inter)", "sans-serif"],
-        code: ["var(--font-jetbrains-mono)", "monospace"],
-        button: ["var(--font-inter)", "sans-serif"],
-        nav: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-geist-sans)", "sans-serif"],
+        title: ["var(--font-geist-sans)", "sans-serif"],
+        body: ["var(--font-geist-sans)", "sans-serif"],
+        caption: ["var(--font-geist-sans)", "sans-serif"],
+        code: ["var(--font-geist-mono)", "monospace"],
+        button: ["var(--font-geist-sans)", "sans-serif"],
+        nav: ["var(--font-geist-sans)", "sans-serif"],
       },
 
       fontSize: {

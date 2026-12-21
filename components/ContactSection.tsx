@@ -45,7 +45,8 @@ export function ContactSection() {
               <div className="flex items-center gap-sm">
                 <Icon name="public" className="w-[20px] h-[20px] text-ink" />
                 <span className="font-body text-body-sm text-body">
-                  USA · UK · India · UAE · Hong Kong · Bangladesh
+                  USA · UK · UAE · Hong Kong · Belgium · Netherlands · Germany · Spain · Italy ·
+                  Denmark · France
                 </span>
               </div>
             </div>

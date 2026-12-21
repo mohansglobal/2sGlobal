@@ -28,8 +28,8 @@ function HubCard({ hub }: { hub: GlobalHubItem }) {
 export function GlobalPresenceSection() {
   const [isPaused, setIsPaused] = useState(false);
 
-  // Repeat the 6 hubs twice per half so the seamless -50% loop spans past wide viewports.
-  const halfTrackHubs = [...GLOBAL_HUBS, ...GLOBAL_HUBS];
+  // With 11 hubs (~2,800px), one set per half spans wide viewports for a seamless -50% loop.
+  const halfTrackHubs = GLOBAL_HUBS;
 
   return (
     <section id="global-presence" className="py-section border-b border-hairline overflow-hidden">
@@ -40,7 +40,7 @@ export function GlobalPresenceSection() {
               International Footprint
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Six Countries. Unified Engineering Quality.
+              Eleven Countries. Unified Engineering Quality.
             </h2>
           </div>
 

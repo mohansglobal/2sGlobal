@@ -16,7 +16,7 @@ export function Navbar() {
   
   return (
     <header className="sticky top-0 z-50 bg-canvas border-b border-hairline">
-      <div className="container-page h-nav flex items-center justify-between gap-lg">
+      <div className="container-page h-[76px] flex items-center justify-between gap-lg">
         <BrandLogo />
 
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-lg">

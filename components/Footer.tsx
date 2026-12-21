@@ -7,10 +7,10 @@ export function Footer() {
       <div className="container-page">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-xl pb-xl border-b border-hairline">
           <div className="lg:col-span-2 flex flex-col items-start gap-base">
-            <BrandLogo className="h-[38px] w-auto object-contain" />
+            <BrandLogo className="h-[60px] w-auto object-contain" />
             <p className="font-body text-body-sm text-body max-w-sm">
-              Precision enterprise software, custom ERP platforms, and applied AI built across six
-              global engineering hubs.
+              Precision enterprise software, custom ERP platforms, and applied AI built across 11
+              global markets.
             </p>
           </div>
 
@@ -63,9 +63,13 @@ export function Footer() {
 
           <div className="flex flex-col gap-sm">
             <h4 className="font-title text-title-sm text-ink">Global Hubs</h4>
-            <span className="font-body text-body-sm text-body">USA &amp; United Kingdom</span>
-            <span className="font-body text-body-sm text-body">India &amp; Bangladesh</span>
-            <span className="font-body text-body-sm text-body">UAE &amp; Hong Kong</span>
+            <span className="font-body text-body-sm text-body">USA · UK · UAE · Hong Kong</span>
+            <span className="font-body text-body-sm text-body">
+              Belgium · Netherlands · Germany
+            </span>
+            <span className="font-body text-body-sm text-body">
+              Spain · Italy · Denmark · France
+            </span>
             <Link
               href="/contact"
               className="font-body text-body-sm text-primary hover:text-primary-active pt-xs transition-colors duration-state-change"

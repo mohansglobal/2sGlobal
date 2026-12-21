@@ -119,14 +119,36 @@ export interface TeamPracticeItem {
   description: string;
 }
 
-export type CountryCode = "US" | "GB" | "IN" | "AE" | "HK" | "BD";
+export type CountryCode =
+  | "US"
+  | "GB"
+  | "AE"
+  | "HK"
+  | "BE"
+  | "NL"
+  | "DE"
+  | "ES"
+  | "IT"
+  | "DK"
+  | "FR";
 
 export interface GlobalHubItem {
   code: CountryCode;
   name: string;
 }
     
-export type ContactHubId = "usa" | "uk" | "india" | "uae" | "hk" | "bangladesh";
+export type ContactHubId =
+  | "usa"
+  | "uk"
+  | "uae"
+  | "hk"
+  | "belgium"
+  | "netherlands"
+  | "germany"
+  | "spain"
+  | "italy"
+  | "denmark"
+  | "france";
 
 export interface ContactHubItem {
   id: ContactHubId;
@@ -135,6 +157,7 @@ export interface ContactHubItem {
   pinCode: string;
   cardLabel: string;
   address: string;
+  hasPhysicalOffice?: boolean;
   pinLeft: string;
   pinTop: string;
 }
@@ -254,7 +277,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Services", href: "/services" },
   // { label: "Products", href: "/products" },
   // { label: "Case Studies", href: "/case-studies" },
-  { label: "Our Team", href: "/team" },
+  // { label: "Our Team", href: "/team" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
@@ -263,7 +286,7 @@ export const ABOUT_PILLARS: PillarItem[] = [
   {
     title: "Multi-Region Delivery",
     description:
-      "Follow-the-sun engineering and consulting hubs across USA, UK, India, UAE, Hong Kong, and Bangladesh.",
+      "Follow-the-sun engineering and consulting across USA, UK, UAE, Hong Kong, Belgium, Netherlands, Germany, Spain, Italy, Denmark, and France.",
   },
   {
     title: "Production-First Rigor",
@@ -738,10 +761,15 @@ export const TEAM_PRACTICES: TeamPracticeItem[] = [
 export const GLOBAL_HUBS: GlobalHubItem[] = [
   { code: "US", name: "USA" },
   { code: "GB", name: "UK" },
-  { code: "IN", name: "India" },
   { code: "AE", name: "UAE" },
   { code: "HK", name: "Hong Kong" },
-  { code: "BD", name: "Bangladesh" },
+  { code: "BE", name: "Belgium" },
+  { code: "NL", name: "Netherlands" },
+  { code: "DE", name: "Germany" },
+  { code: "ES", name: "Spain" },
+  { code: "IT", name: "Italy" },
+  { code: "DK", name: "Denmark" },
+  { code: "FR", name: "France" },
 ];
 
 
@@ -763,6 +791,7 @@ export const CONTACT_HUBS: ContactHubItem[] = [
     pinCode: "USA",
     cardLabel: "USA Headquarters",
     address: "871 US Highway 202N #79 Hillsborough, NJ 08876",
+    hasPhysicalOffice: true,
     pinLeft: "24%",
     pinTop: "38%",
   },
@@ -773,19 +802,9 @@ export const CONTACT_HUBS: ContactHubItem[] = [
     pinCode: "UK",
     cardLabel: "United Kingdom Hub",
     address: "37, Green Street, London, E7 8DA, United Kingdom",
-    pinLeft: "47%",
-    pinTop: "28%",
-  },
-  {
-    id: "india",
-    code: "IN",
-    name: "India",
-    pinCode: "IN",
-    cardLabel: "India Engineering Hub",
-    address:
-      "308, Webel IT Park (Phase II), DH Block, Action Area 1D, New Town, Kolkata- 700160",
-    pinLeft: "69%",
-    pinTop: "52%",
+    hasPhysicalOffice: true,
+    pinLeft: "45%",
+    pinTop: "26%",
   },
   {
     id: "uae",
@@ -794,6 +813,7 @@ export const CONTACT_HUBS: ContactHubItem[] = [
     pinCode: "UAE",
     cardLabel: "UAE Regional Office",
     address: "Business Centre, Sharjah Publishing City Free Zone, Sharjah, UAE",
+    hasPhysicalOffice: true,
     pinLeft: "59%",
     pinTop: "48%",
   },
@@ -805,18 +825,79 @@ export const CONTACT_HUBS: ContactHubItem[] = [
     cardLabel: "Hong Kong Office",
     address:
       "RM 1904, 19/F Kwong Fat Comm Building, 582 Canton Road Yau Ma Tei KLN, Hong Kong",
+    hasPhysicalOffice: true,
     pinLeft: "81%",
     pinTop: "50%",
   },
   {
-    id: "bangladesh",
-    code: "BD",
-    name: "Bangladesh",
-    pinCode: "BD",
-    cardLabel: "Bangladesh Office",
-    address: "111, Naya Paltan, 4th Floor, Paltan, Dhaka 1000",
-    pinLeft: "74%",
-    pinTop: "48%",
+    id: "belgium",
+    code: "BE",
+    name: "Belgium",
+    pinCode: "BE",
+    cardLabel: "Belgium Delivery Coverage",
+    address: "-",
+    pinLeft: "47%",
+    pinTop: "30%",
+  },
+  {
+    id: "netherlands",
+    code: "NL",
+    name: "Netherlands",
+    pinCode: "NL",
+    cardLabel: "Netherlands Delivery Coverage",
+    address: "-",
+    pinLeft: "49%",
+    pinTop: "27%",
+  },
+  {
+    id: "germany",
+    code: "DE",
+    name: "Germany",
+    pinCode: "DE",
+    cardLabel: "Germany Delivery Coverage",
+    address: "-",
+    pinLeft: "53%",
+    pinTop: "28%",
+  },
+  {
+    id: "spain",
+    code: "ES",
+    name: "Spain",
+    pinCode: "ES",
+    cardLabel: "Spain Delivery Coverage",
+    address: "-",
+    pinLeft: "44%",
+    pinTop: "38%",
+  },
+  {
+    id: "italy",
+    code: "IT",
+    name: "Italy",
+    pinCode: "IT",
+    cardLabel: "Italy Delivery Coverage",
+    address: "-",
+    pinLeft: "53%",
+    pinTop: "36%",
+  },
+  {
+    id: "denmark",
+    code: "DK",
+    name: "Denmark",
+    pinCode: "DK",
+    cardLabel: "Denmark Delivery Coverage",
+    address: "-",
+    pinLeft: "51%",
+    pinTop: "23%",
+  },
+  {
+    id: "france",
+    code: "FR",
+    name: "France",
+    pinCode: "FR",
+    cardLabel: "France Delivery Coverage",
+    address: "-",
+    pinLeft: "47%",
+    pinTop: "34%",
   },
 ];
 
@@ -2576,7 +2657,7 @@ export const ABOUT_OVERVIEW_PILLARS: PillarItem[] = [
 
 export const ABOUT_FOOTPRINT_STATS: AboutStatItem[] = [
   { value: "USA", label: "NJ Headquarters" },
-  { value: "6", label: "Global Hubs" },
+  { value: "11", label: "Global Markets" },
   { value: "100+", label: "ERP Applications" },
   { value: "10+ Yrs", label: "Process Automation" },
 ];

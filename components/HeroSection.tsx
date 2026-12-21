@@ -96,10 +96,10 @@ export function HeroSection() {
                 </div>
                 <div className="flex flex-col gap-xxs">
                   <span className="font-display text-display-sm text-ink tabular-nums">
-                    6 Countries
+                    11 Countries
                   </span>
                   <span className="font-caption text-caption text-body">
-                    US · UK · IN · AE · HK · BD
+                    US · UK · AE · HK · BE · NL · DE · ES · IT · DK · FR
                   </span>
                 </div>
               </div>

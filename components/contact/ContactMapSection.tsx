@@ -56,10 +56,12 @@ export function ContactMapSection({
             aria-label={`${hub.name} Office Pin`}
             aria-pressed={isActive}
             style={{ left: hub.pinLeft, top: hub.pinTop }}
-            className="absolute -translate-x-1/2 -translate-y-full flex flex-col items-center cursor-pointer"
+            className={`absolute -translate-x-1/2 -translate-y-full flex flex-col items-center cursor-pointer ${
+              isActive ? "z-20" : "z-10"
+            }`}
           >
             <span
-              className={`px-xs py-xxs rounded-xs font-code text-code mb-xxs transition-colors duration-state-change ${
+              className={`px-xs py-[2px] rounded-xs font-code text-[11px] leading-none mb-xxs transition-colors duration-state-change ${
                 isActive
                   ? "bg-primary text-on-primary"
                   : "bg-canvas border border-hairline-strong text-ink"
@@ -70,7 +72,7 @@ export function ContactMapSection({
             <Icon
               name="location_on"
               filled
-              className={`w-[28px] h-[28px] transition-colors duration-state-change ${
+              className={`w-[22px] h-[22px] transition-colors duration-state-change ${
                 isActive ? "text-primary" : "text-ink"
               }`}
             />

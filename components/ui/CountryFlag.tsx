@@ -1,4 +1,17 @@
-import { AE, BD, GB, HK, IN, US, type FlagComponent } from "country-flag-icons/react/3x2";
+import {
+  AE,
+  BE,
+  DE,
+  DK,
+  ES,
+  FR,
+  GB,
+  HK,
+  IT,
+  NL,
+  US,
+  type FlagComponent,
+} from "country-flag-icons/react/3x2";
 import type { CountryCode } from "@/data/site-content";
 
 interface CountryFlagProps {
@@ -9,10 +22,15 @@ interface CountryFlagProps {
 const FLAG_COMPONENTS: Record<CountryCode, FlagComponent> = {
   US,
   GB,
-  IN,
   AE,
   HK,
-  BD,
+  BE,
+  NL,
+  DE,
+  ES,
+  IT,
+  DK,
+  FR,
 };
 
 export function CountryFlag({ code, className = "w-flag-w h-flag-h" }: CountryFlagProps) {

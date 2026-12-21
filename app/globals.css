@@ -3,13 +3,13 @@
 
 /* Font variable bindings (resolved from next/font classes on <html>) */
 @theme inline {
-  --font-display: var(--font-inter), sans-serif;
-  --font-title: var(--font-inter), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  --font-caption: var(--font-inter), sans-serif;
-  --font-code: var(--font-jetbrains-mono), monospace;
-  --font-button: var(--font-inter), sans-serif;
-  --font-nav: var(--font-inter), sans-serif;
+  --font-display: var(--font-geist-sans), sans-serif;
+  --font-title: var(--font-geist-sans), sans-serif;
+  --font-body: var(--font-geist-sans), sans-serif;
+  --font-caption: var(--font-geist-sans), sans-serif;
+  --font-code: var(--font-geist-mono), monospace;
+  --font-button: var(--font-geist-sans), sans-serif;
+  --font-nav: var(--font-geist-sans), sans-serif;
 }
 
 /* CSS-first Design System Tokens (mirrored in tailwind.config.ts) */
@@ -361,7 +361,7 @@
 .hub-marquee-track {
   display: flex;
   width: max-content;
-  animation: tech-marquee 26s linear infinite;
+  animation: tech-marquee 55s linear infinite;
   will-change: transform;
 }
 
