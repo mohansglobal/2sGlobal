@@ -1,8 +1,9 @@
+import { MapBeaconDot } from "@/components/ui/MapBeaconDot";
 import { MediaPreview } from "@/components/ui/MediaPreview";
 import {
   ABOUT_FOOTPRINT_MEDIA,
   ABOUT_FOOTPRINT_STATS,
-  ABOUT_OVERVIEW_PILLARS,
+  CONTACT_HUBS,
 } from "@/data/site-content";
 
 /**
@@ -27,23 +28,11 @@ export function AboutOverviewSection() {
                 and intelligent automation.
               </p>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-sm pt-xs">
-              {ABOUT_OVERVIEW_PILLARS.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="bg-surface-card border border-hairline rounded-lg p-base flex flex-col gap-xxs"
-                >
-                  <span className="font-title text-title-sm text-ink">{pillar.title}</span>
-                  <span className="font-body text-body-sm text-body">{pillar.description}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="lg:col-span-6">
             <div className="bg-surface-card border border-hairline rounded-xl overflow-hidden">
-              <div className="relative aspect-video bg-canvas-deep border-b border-hairline overflow-hidden">
+              <div className="relative h-[190px] sm:h-[220px] bg-canvas-deep border-b border-hairline overflow-hidden">
                 <MediaPreview
                   src={ABOUT_FOOTPRINT_MEDIA.src}
                   alt={ABOUT_FOOTPRINT_MEDIA.alt}
@@ -52,6 +41,15 @@ export function AboutOverviewSection() {
                   className="object-cover"
                   fallbackLabel="Global Footprint"
                 />
+                {CONTACT_HUBS.map((hub) => (
+                  <MapBeaconDot
+                    key={hub.id}
+                    label={hub.pinCode}
+                    left={hub.pinLeft}
+                    top={hub.pinTop}
+                    compact
+                  />
+                ))}
               </div>
               <div className="p-lg grid grid-cols-2 sm:grid-cols-4 gap-base">
                 {ABOUT_FOOTPRINT_STATS.map((stat) => (

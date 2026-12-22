@@ -9,7 +9,7 @@ export function Footer() {
           <div className="lg:col-span-2 flex flex-col items-start gap-base">
             <BrandLogo className="h-[60px] w-auto object-contain" />
             <p className="font-body text-body-sm text-body max-w-sm">
-              Precision enterprise software, custom ERP platforms, and applied AI built across 11
+              Precision enterprise software, custom ERP platforms, and applied AI built across 8
               global markets.
             </p>
           </div>
@@ -65,10 +65,7 @@ export function Footer() {
             <h4 className="font-title text-title-sm text-ink">Global Hubs</h4>
             <span className="font-body text-body-sm text-body">UK · USA · UAE · Hong Kong</span>
             <span className="font-body text-body-sm text-body">
-              Belgium · Netherlands · Germany
-            </span>
-            <span className="font-body text-body-sm text-body">
-              Spain · Italy · Denmark · France
+              Netherlands · Germany · Italy · Denmark
             </span>
             <Link
               href="/contact"

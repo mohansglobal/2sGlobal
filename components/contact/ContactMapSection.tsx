@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { MapBeaconDot } from "@/components/ui/MapBeaconDot";
 import { MediaPreview } from "@/components/ui/MediaPreview";
 import {
   CONTACT_HUBS,
@@ -30,7 +31,7 @@ export function ContactMapSection({
   return (
     <section
       aria-label="Global offices interactive map"
-      className="relative w-full h-[360px] md:h-[420px] bg-canvas-deep border-b border-hairline overflow-hidden"
+      className="relative w-full h-[300px] md:h-[360px] bg-canvas-deep border-b border-hairline overflow-hidden"
     >
       <div
         className="relative w-full h-full transition-transform duration-surface-enter ease-surface-enter"
@@ -45,40 +46,18 @@ export function ContactMapSection({
         />
       </div>
 
-      {/* Interactive Map Pins */}
-      {CONTACT_HUBS.map((hub) => {
-        const isActive = hub.id === selectedHubId;
-        return (
-          <button
-            key={hub.id}
-            type="button"
-            onClick={() => onSelectHub(hub.id)}
-            aria-label={`${hub.name} Office Pin`}
-            aria-pressed={isActive}
-            style={{ left: hub.pinLeft, top: hub.pinTop }}
-            className={`absolute -translate-x-1/2 -translate-y-full flex flex-col items-center cursor-pointer ${
-              isActive ? "z-20" : "z-10"
-            }`}
-          >
-            <span
-              className={`px-xs py-[2px] rounded-xs font-code text-[11px] leading-none mb-xxs transition-colors duration-state-change ${
-                isActive
-                  ? "bg-primary text-on-primary"
-                  : "bg-canvas border border-hairline-strong text-ink"
-              }`}
-            >
-              {hub.pinCode}
-            </span>
-            <Icon
-              name="location_on"
-              filled
-              className={`w-[22px] h-[22px] transition-colors duration-state-change ${
-                isActive ? "text-primary" : "text-ink"
-              }`}
-            />
-          </button>
-        );
-      })}
+      {/* Interactive Working Location Beacons */}
+      {CONTACT_HUBS.map((hub) => (
+        <MapBeaconDot
+          key={hub.id}
+          label={hub.pinCode}
+          left={hub.pinLeft}
+          top={hub.pinTop}
+          isActive={hub.id === selectedHubId}
+          showLabelOnRest
+          onClick={() => onSelectHub(hub.id)}
+        />
+      ))}
 
       {/* Map Zoom Controls (Top-Left) */}
       <div className="absolute top-base left-base flex flex-col bg-canvas border border-hairline-strong rounded-md overflow-hidden">

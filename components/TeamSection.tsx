@@ -16,7 +16,7 @@ export function TeamSection() {
             </h2>
             <p className="font-body text-body-sm text-body">
               Architects, product engineers, AI specialists, and delivery leads collaborating across
-              11 international markets.
+              8 international markets.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export function TeamSection() {
           </div>
         </div>
         {/* Client Partnerships / Testimonials */}
-        <div className="bg-surface-card border border-hairline rounded-xl p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        {/* <div className="bg-surface-card border border-hairline rounded-xl p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
           <div className="flex flex-col gap-xs max-w-2xl">
             <span className="font-caption text-caption-uppercase text-muted uppercase">
               Client Partnerships
@@ -56,7 +56,7 @@ export function TeamSection() {
             <span>Request Client References</span>
             <Icon name="arrow_forward" className="w-[16px] h-[16px]" />
           </Link>
-        </div>
+        </div> */}
       </div>
     </section>
   );

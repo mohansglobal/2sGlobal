@@ -1,3 +1,5 @@
+import Image from "next/image";
+import chicagoIllustration from "@/app/assets/Chicago.png";
 import { ABOUT_PILLARS } from "@/data/site-content";
 
 export function AboutSection() {
@@ -12,6 +14,13 @@ export function AboutSection() {
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
               Engineering Clarity for Complex Business Operations.
             </h2>
+            <div className="-mt-lg">
+              <Image
+                src={chicagoIllustration}
+                alt="Isometric illustration representing global enterprise operations"
+                className="w-full max-w-[360px] h-auto object-contain"
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-lg">

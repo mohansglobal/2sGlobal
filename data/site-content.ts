@@ -126,13 +126,10 @@ export type CountryCode =
   | "GB"
   | "AE"
   | "HK"
-  | "BE"
   | "NL"
   | "DE"
-  | "ES"
   | "IT"
-  | "DK"
-  | "FR";
+  | "DK";
 
 export interface GlobalHubItem {
   code: CountryCode;
@@ -144,13 +141,10 @@ export type ContactHubId =
   | "uk"
   | "uae"
   | "hk"
-  | "belgium"
   | "netherlands"
   | "germany"
-  | "spain"
   | "italy"
-  | "denmark"
-  | "france";
+  | "denmark";
 
 export interface ContactHubItem {
   id: ContactHubId;
@@ -280,7 +274,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   // { label: "Products", href: "/products" },
   // { label: "Case Studies", href: "/case-studies" },
   // { label: "Our Team", href: "/team" },
-  { label: "Gallery", href: "/gallery" },
+  // { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -288,7 +282,7 @@ export const ABOUT_PILLARS: PillarItem[] = [
   {
     title: "Multi-Region Delivery",
     description:
-      "Follow-the-sun engineering and consulting led from our UK headquarters across UK, USA, UAE, Hong Kong, Belgium, Netherlands, Germany, Spain, Italy, Denmark, and France.",
+      "Follow-the-sun engineering and consulting led from our UK headquarters across UK, USA, UAE, Hong Kong, Netherlands, Germany, Italy, and Denmark.",
   },
   {
     title: "Production-First Rigor",
@@ -765,13 +759,10 @@ export const GLOBAL_HUBS: GlobalHubItem[] = [
   { code: "US", name: "USA" },
   { code: "AE", name: "UAE" },
   { code: "HK", name: "Hong Kong" },
-  { code: "BE", name: "Belgium" },
   { code: "NL", name: "Netherlands" },
   { code: "DE", name: "Germany" },
-  { code: "ES", name: "Spain" },
   { code: "IT", name: "Italy" },
   { code: "DK", name: "Denmark" },
-  { code: "FR", name: "France" },
 ];
 
 
@@ -781,7 +772,8 @@ export const CONTACT_MAP_MEDIA = {
 } as const;
 
 export const CONTACT_DETAILS = {
-  location: "37, Green Street, London, E7 8DA, United Kingdom",
+  location: "London, United Kingdom",
+  phone: "+447405271290",
   email: "hello@2sglobal.co",
 } as const;
 
@@ -790,116 +782,85 @@ export const CONTACT_HUBS: ContactHubItem[] = [
     id: "uk",
     code: "GB",
     name: "UK",
-    pinCode: "UK",
+    pinCode: "United Kingdom",
     cardLabel: "UK Headquarters",
-    address: "37, Green Street, London, E7 8DA, United Kingdom",
+    address: "London, United Kingdom",
     hasPhysicalOffice: true,
-    pinLeft: "45%",
-    pinTop: "26%",
+    pinLeft: "38%",
+    pinTop: "24%",
   },
   {
     id: "usa",
     code: "US",
     name: "USA",
-    pinCode: "USA",
+    pinCode: "United States",
     cardLabel: "USA Regional Hub",
-    address: "871 US Highway 202N #79 Hillsborough, NJ 08876",
+    address: "New York, United States",
     hasPhysicalOffice: true,
-    pinLeft: "24%",
+    pinLeft: "22%",
     pinTop: "38%",
   },
   {
     id: "uae",
     code: "AE",
     name: "UAE",
-    pinCode: "UAE",
+    pinCode: "United Arab Emirates",
     cardLabel: "UAE Regional Office",
-    address: "Business Centre, Sharjah Publishing City Free Zone, Sharjah, UAE",
+    address: "Abu Dhabi, United Arab Emirates",
     hasPhysicalOffice: true,
-    pinLeft: "59%",
-    pinTop: "48%",
+    pinLeft: "61%",
+    pinTop: "50%",
   },
   {
     id: "hk",
     code: "HK",
     name: "Hong Kong",
-    pinCode: "HK",
+    pinCode: "Hong Kong",
     cardLabel: "Hong Kong Office",
-    address:
-      "RM 1904, 19/F Kwong Fat Comm Building, 582 Canton Road Yau Ma Tei KLN, Hong Kong",
+    address: "Hong Kong",
     hasPhysicalOffice: true,
     pinLeft: "81%",
     pinTop: "50%",
   },
   {
-    id: "belgium",
-    code: "BE",
-    name: "Belgium",
-    pinCode: "BE",
-    cardLabel: "Belgium Delivery Coverage",
-    address: "-",
-    pinLeft: "47%",
-    pinTop: "30%",
-  },
-  {
     id: "netherlands",
     code: "NL",
     name: "Netherlands",
-    pinCode: "NL",
+    pinCode: "Netherlands",
     cardLabel: "Netherlands Delivery Coverage",
-    address: "-",
-    pinLeft: "49%",
-    pinTop: "27%",
+    address: "Amsterdam, Netherlands",
+    pinLeft: "48%",
+    pinTop: "23%",
   },
   {
     id: "germany",
     code: "DE",
     name: "Germany",
-    pinCode: "DE",
+    pinCode: "Germany",
     cardLabel: "Germany Delivery Coverage",
-    address: "-",
-    pinLeft: "53%",
+    address: "Berlin, Germany",
+    pinLeft: "55%",
     pinTop: "28%",
-  },
-  {
-    id: "spain",
-    code: "ES",
-    name: "Spain",
-    pinCode: "ES",
-    cardLabel: "Spain Delivery Coverage",
-    address: "-",
-    pinLeft: "44%",
-    pinTop: "38%",
   },
   {
     id: "italy",
     code: "IT",
     name: "Italy",
-    pinCode: "IT",
+    pinCode: "Italy",
     cardLabel: "Italy Delivery Coverage",
-    address: "-",
-    pinLeft: "53%",
-    pinTop: "36%",
+    address: "Rome, Italy",
+    pinLeft: "54%",
+    pinTop: "39%",
   },
   {
     id: "denmark",
     code: "DK",
     name: "Denmark",
-    pinCode: "DK",
+    pinCode: "Denmark",
     cardLabel: "Denmark Delivery Coverage",
-    address: "-",
-    pinLeft: "51%",
-    pinTop: "23%",
-  },
-  {
-    id: "france",
-    code: "FR",
-    name: "France",
-    pinCode: "FR",
-    cardLabel: "France Delivery Coverage",
-    address: "-",
-    pinLeft: "47%",
-    pinTop: "34%",
+    address: "Copenhagen, Denmark",
+    pinLeft: "52%",
+    pinTop: "17%",
   },
 ];
 
@@ -2659,7 +2620,7 @@ export const ABOUT_OVERVIEW_PILLARS: PillarItem[] = [
 
 export const ABOUT_FOOTPRINT_STATS: AboutStatItem[] = [
   { value: "UK", label: "London Headquarters" },
-  { value: "11", label: "Global Markets" },
+  { value: "8", label: "Global Markets" },
   { value: "100+", label: "ERP Applications" },
   { value: "10+ Yrs", label: "Process Automation" },
 ];

@@ -28,7 +28,7 @@ function HubCard({ hub }: { hub: GlobalHubItem }) {
 export function GlobalPresenceSection() {
   const [isPaused, setIsPaused] = useState(false);
 
-  // With 11 hubs (~2,800px), one set per half spans wide viewports for a seamless -50% loop.
+  // With 8 hubs (~2,000px), one set per half spans wide viewports for a seamless -50% loop.
   const halfTrackHubs = GLOBAL_HUBS;
 
   return (
@@ -40,24 +40,11 @@ export function GlobalPresenceSection() {
               International Footprint
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
-              Eleven Countries. Unified Engineering Quality.
+              Eight Countries. Unified Engineering Quality.
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-pressed={isPaused}
-            className="inline-flex items-center gap-xs h-[36px] px-base rounded-pill bg-surface-card hover:bg-surface-card-elevated border border-hairline-strong font-caption text-caption text-ink transition-colors duration-state-change self-start md:self-auto shrink-0 cursor-pointer"
-          >
-            <span
-              className={`w-[7px] h-[7px] rounded-full ${
-                isPaused ? "bg-muted" : "bg-primary animate-pulse"
-              }`}
-              aria-hidden="true"
-            />
-            <span>{isPaused ? "Paused · Resume" : "Live Orbit · Pause"}</span>
-          </button>
+          
         </div>
 
         <div className="tech-marquee-group relative overflow-hidden py-xs">

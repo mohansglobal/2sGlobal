@@ -8,7 +8,7 @@ import { Navbar } from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "2S Global Technologies Ltd. — About Us",
   description:
-    "Headquartered in London, United Kingdom, 2S Global Technologies delivers enterprise software, ERP systems, and intelligent automation across 11 global markets.",
+    "Headquartered in London, United Kingdom, 2S Global Technologies delivers enterprise software, ERP systems, and intelligent automation across 8 global markets.",
 };
 
 /**
@@ -20,8 +20,8 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-1">
         <AboutOverviewSection />
-        <MissionVisionSection />
         <SdlcProcessSection />
+        <MissionVisionSection />
       </main>
       <Footer />
     </div>

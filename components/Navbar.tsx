@@ -7,13 +7,21 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Icon } from "@/components/ui/Icon";
 import { NAV_LINKS } from "@/data/site-content";
 
+function isNavItemActive(href: string, pathname: string): boolean {
+  if (href === "/#home") {
+    return pathname === "/";
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function Navbar() {
+  // const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
+  const isHireUsPage = pathname === "/hire-us";
   const ctaHref = isContactPage ? "#contact-form" : "/#contact";
-  
-  
+
   return (
     <header className="sticky top-0 z-50 bg-canvas border-b border-hairline">
       <div className="container-page h-[76px] flex items-center justify-between gap-lg">
@@ -21,28 +29,33 @@ export function Navbar() {
 
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-lg">
           {NAV_LINKS.map((item) => {
-            const isCurrent = item.href.startsWith("/") && !item.href.startsWith("/#") && pathname === item.href;
-            const isActiveHome = item.strong && pathname === "/";
+            const isActive = isNavItemActive(item.href, pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isCurrent ? "page" : undefined}
-                className={`font-nav text-nav-link ${isCurrent
-                    ? "text-primary"
-                    : isActiveHome
-                      ? "text-body-strong"
-                      : "text-body"
-                  } hover:text-ink transition-colors duration-state-change`}
+                aria-current={isActive ? "page" : undefined}
+                className={`group relative py-xs font-nav text-nav-link transition-colors duration-state-change ${isActive ? "text-primary" : "text-body hover:text-ink"
+                  }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-primary transition-transform duration-200 origin-left ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                />
               </Link>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-sm shrink-0">
-          <Link href="/hire-us" className="hidden sm:inline-flex btn-secondary">
+          <Link
+            href="/hire-us"
+            aria-current={isHireUsPage ? "page" : undefined}
+            className={`hidden sm:inline-flex btn-secondary ${isHireUsPage ? "!border-primary !text-primary" : ""
+              }`}
+          >
             <span>Hire Us</span>
           </Link>
           <Link href={ctaHref} className="hidden sm:inline-flex btn-primary">
@@ -69,20 +82,17 @@ export function Navbar() {
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-sm">
             {NAV_LINKS.map((item) => {
-              const isCurrent = item.href.startsWith("/") && !item.href.startsWith("/#") && pathname === item.href;
-              const isActiveHome = item.strong && pathname === "/";
+              const isActive = isNavItemActive(item.href, pathname);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={isCurrent ? "page" : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`font-nav text-nav-link ${isCurrent
-                      ? "text-primary"
-                      : isActiveHome
-                        ? "text-body-strong"
-                        : "text-body"
-                    } py-xs`}
+                  className={`w-fit font-nav text-nav-link py-xs border-b-2 transition-colors duration-state-change ${isActive
+                    ? "text-primary border-primary"
+                    : "text-body border-transparent hover:text-ink"
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -91,8 +101,10 @@ export function Navbar() {
             <div className="flex flex-col gap-xs mt-xs">
               <Link
                 href="/hire-us"
+                aria-current={isHireUsPage ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className="btn-secondary"
+                className={`btn-secondary ${isHireUsPage ? "!border-primary !text-primary" : ""
+                  }`}
               >
                 Hire Us
               </Link>

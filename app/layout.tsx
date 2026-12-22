@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "2S Global Technologies Ltd. — Enterprise Software, ERP & Applied AI",
   description:
-    "2S Global Technologies Ltd. builds custom software platforms, enterprise ERP systems, commerce engines, and applied AI workflows across 11 global markets.",
+    "2S Global Technologies Ltd. builds custom software platforms, enterprise ERP systems, commerce engines, and applied AI workflows across 8 global markets.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

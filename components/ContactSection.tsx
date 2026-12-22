@@ -1,16 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { useWeb3Form } from "@/lib/web3forms";
 
 export function ContactSection() {
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-    event.currentTarget.reset();
-  }
+  const { status, feedback, isSubmitting, handleSubmit } = useWeb3Form({
+    subject: "2S Global — Project Inquiry",
+    successMessage:
+      "Thank you — your brief has been received and an engineering lead will reach out shortly.",
+  });
   
   return (
     <section id="contact" className="relative py-section overflow-hidden">
@@ -45,8 +43,7 @@ export function ContactSection() {
               <div className="flex items-center gap-sm">
                 <Icon name="public" className="w-[20px] h-[20px] text-ink" />
                 <span className="font-body text-body-sm text-body">
-                  UK · USA · UAE · Hong Kong · Belgium · Netherlands · Germany · Spain · Italy ·
-                  Denmark · France
+                  UK · USA · UAE · Hong Kong · Netherlands · Germany · Italy · Denmark
                 </span>
               </div>
             </div>
@@ -114,15 +111,22 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center justify-between gap-base pt-xs">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-xs h-[44px] px-lg bg-primary hover:bg-primary-active text-on-primary font-button text-button rounded-pill transition-colors duration-state-change ease-state-change cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex items-center justify-center gap-xs h-[44px] px-lg bg-primary hover:bg-primary-active disabled:opacity-60 text-on-primary font-button text-button rounded-pill transition-colors duration-state-change ease-state-change cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <span>Send Message</span>
+                  <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                   <Icon name="arrow_forward" className="w-[18px] h-[18px]" />
                 </button>
-                {submitted ? (
-                  <span className="font-body text-body-sm text-semantic-success" role="status">
-                    Thank you — your brief has been received and an engineering lead will reach out
-                    shortly.
+                {status === "success" || status === "error" ? (
+                  <span
+                    className={`font-body text-body-sm ${
+                      status === "success"
+                        ? "text-semantic-success"
+                        : "text-semantic-error"
+                    }`}
+                    role="status"
+                  >
+                    {feedback}
                   </span>
                 ) : null}
               </div>

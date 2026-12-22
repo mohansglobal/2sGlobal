@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
+import codeGraphic from "@/app/assets/code.png";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Icon } from "@/components/ui/Icon";
 import { MediaPreview } from "@/components/ui/MediaPreview";
@@ -14,6 +16,7 @@ import {
   HIRE_US_BANNER_MEDIA,
   type HireStackCategoryId,
 } from "@/data/site-content";
+import { useWeb3Form } from "@/lib/web3forms";
 
 type StackFilter = "all" | HireStackCategoryId;
 
@@ -24,7 +27,11 @@ type StackFilter = "all" | HireStackCategoryId;
 export function HireUsSection() {
   const [activeFilter, setActiveFilter] = useState<StackFilter>("all");
   const [selectedStackIds, setSelectedStackIds] = useState<string[]>(["nextjs"]);
-  const [submitted, setSubmitted] = useState(false);
+  const { status, feedback, isSubmitting, handleSubmit, resetStatus } = useWeb3Form({
+    subject: "2S Global — Talent Request (Hire Us)",
+    successMessage:
+      "Request received. Our delivery leads will share matching profiles shortly.",
+  });
 
   const visibleStacks = useMemo(() => {
     if (activeFilter === "all") return HIRE_TECH_STACKS;
@@ -32,25 +39,19 @@ export function HireUsSection() {
   }, [activeFilter]);
 
   function toggleStackSelection(stackId: string) {
-    setSubmitted(false);
+    resetStatus();
     setSelectedStackIds((prev) =>
       prev.includes(stackId) ? prev.filter((id) => id !== stackId) : [...prev, stackId]
     );
   }
 
   function handleHireClick(stackId: string) {
-    setSubmitted(false);
+    resetStatus();
     setSelectedStackIds((prev) => (prev.includes(stackId) ? prev : [...prev, stackId]));
     const formEl = document.getElementById("hire-inquiry");
     if (formEl) {
       formEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-    event.currentTarget.reset();
   }
 
   const selectedStackNames = HIRE_TECH_STACKS.filter((item) =>
@@ -81,7 +82,7 @@ export function HireUsSection() {
                   Dedicated Engineering Talent
                 </span>
                 <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-dark text-balance">
-                  Hire Vetted Engineers Across Your Stack.
+                  Hire Engineers Across Your Stack.
                 </h1>
                 <p className="font-body text-body-md text-on-dark/90 max-w-xl text-pretty">
                   Expand your delivery capacity with experienced web, mobile, backend, database,
@@ -135,7 +136,7 @@ export function HireUsSection() {
                       </span>
                       <span className="font-title text-title-sm text-ink">Hiring Models</span>
                     </div>
-                   
+
                   </div>
 
                   <ul className="flex flex-col gap-xxs">
@@ -153,15 +154,15 @@ export function HireUsSection() {
                     ))}
                   </ul>
 
-                 
+
                 </div>
 
-                {/* Bottom Wide Bento Tile: 11 Global Hubs Flag Strip */}
+                {/* Bottom Wide Bento Tile: 8 Global Hubs Flag Strip */}
                 <div className="col-span-2 bg-canvas rounded-xl p-md border border-hairline flex flex-wrap items-center justify-between gap-base">
                   <div className="flex flex-col gap-xs min-w-0 flex-1">
                     <div className="flex items-center gap-xs">
                       <span className="font-title text-title-sm text-ink">
-                        11 Global Delivery Hubs
+                        8 Global Delivery Hubs
                       </span>
                       {/* <span className="font-code text-code text-primary">TIME-ZONE SYNC</span> */}
                     </div>
@@ -203,7 +204,7 @@ export function HireUsSection() {
               </h2>
             </div>
 
-            
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
@@ -305,23 +306,14 @@ export function HireUsSection() {
                 timeline. Our engineering leads will respond with matching candidate profiles.
               </p>
 
-              <div className="bg-surface-card border border-hairline rounded-xl p-lg flex flex-col gap-sm">
-                <span className="font-caption text-caption-uppercase text-muted uppercase">
-                  Selected Stacks ({selectedStackNames.length})
-                </span>
-                {selectedStackNames.length > 0 ? (
-                  <div className="flex flex-wrap gap-xs">
-                    {selectedStackNames.map((name) => (
-                      <span key={name} className="badge-tag">
-                        {name}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="font-body text-body-sm text-muted">
-                    Select one or more stacks from the chips or cards above.
-                  </p>
-                )}
+
+
+              <div className="flex justify-center -translate-y-10">
+                <Image
+                  src={codeGraphic}
+                  alt="Isometric illustration of a software engineer coding at a workstation"
+                  className="w-full min-w-[450px] sm:max-w-[330px] h-auto object-contain"
+                />
               </div>
             </div>
 
@@ -343,11 +335,10 @@ export function HireUsSection() {
                           key={stack.id}
                           type="button"
                           onClick={() => toggleStackSelection(stack.id)}
-                          className={`inline-flex items-center gap-xs px-sm py-xxs rounded-pill font-caption text-caption border transition-colors duration-state-change cursor-pointer ${
-                            active
-                              ? "bg-primary text-on-primary border-primary"
-                              : "bg-canvas text-body border-hairline-strong hover:text-ink"
-                          }`}
+                          className={`inline-flex items-center gap-xs px-sm py-xxs rounded-pill font-caption text-caption border transition-colors duration-state-change cursor-pointer ${active
+                            ? "bg-primary text-on-primary border-primary"
+                            : "bg-canvas text-body border-hairline-strong hover:text-ink"
+                            }`}
                         >
                           <TechIcon name={stack.id} className="w-[14px] h-[14px] shrink-0" />
                           <span>{stack.name}</span>
@@ -415,13 +406,23 @@ export function HireUsSection() {
                 </label>
 
                 <div className="flex flex-wrap items-center justify-between gap-base pt-xs">
-                  <button type="submit" className="btn-primary cursor-pointer">
-                    <span>Submit Talent Request</span>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-primary cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    <span>{isSubmitting ? "Sending..." : "Submit Talent Request"}</span>
                     <Icon name="arrow_forward" className="w-[16px] h-[16px]" />
                   </button>
-                  {submitted ? (
-                    <span className="font-body text-body-sm text-semantic-success" role="status">
-                      Request received. Our delivery leads will share matching profiles shortly.
+                  {status === "success" || status === "error" ? (
+                    <span
+                      className={`font-body text-body-sm ${status === "success"
+                        ? "text-semantic-success"
+                        : "text-semantic-error"
+                        }`}
+                      role="status"
+                    >
+                      {feedback}
                     </span>
                   ) : null}
                 </div>

@@ -1,7 +1,20 @@
 import Link from "next/link";
+import { CountryFlag } from "@/components/ui/CountryFlag";
+import { GalaxyButton } from "@/components/ui/GalaxyButton";
 import { Icon } from "@/components/ui/Icon";
 import { MediaPreview } from "@/components/ui/MediaPreview";
-import { HERO_MEDIA } from "@/data/site-content";
+import { GLOBAL_HUBS, HERO_MEDIA, SERVICES } from "@/data/site-content";
+
+const SERVICE_AVATAR_COLORS = [
+  "bg-[#00513B]",
+  "bg-[#0F766E]",
+  "bg-[#1D4ED8]",
+  "bg-[#6D28D9]",
+  "bg-[#B45309]",
+  "bg-[#0369A1]",
+  "bg-[#BE123C]",
+  "bg-[#15803D]",
+] as const;
 
 
 
@@ -11,7 +24,7 @@ export function HeroSection() {
     <section
       id="home"
       className="relative overflow-hidden min-h-[480px] flex items-end border-b border-hairline bg-ink"
-    > 
+    >
       <MediaPreview
         src={HERO_MEDIA.backgroundSrc}
         alt={HERO_MEDIA.backgroundAlt}
@@ -31,22 +44,15 @@ export function HeroSection() {
 
 
             <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-dark text-balance">
-              Purpose-Built Software &amp; AI Systems for Modern Enterprises.
+              Smart Software & AI for Business Growth
             </h1>
 
             <p className="font-body text-body-md text-on-dark max-w-xl text-pretty">
-              2S Global Technologies partners with growing organizations to architect resilient web
-              and mobile platforms, modernize ERP operations, and embed practical AI into everyday
-              workflows.
+              Drive business growth with 2S Global Technologies smart digital solutions. We help businesses streamline operations, embrace emerging technologies, and adapt to evolving market demands. Empower your business with innovative solutions, unlock new opportunities, and stay competitive in a rapidly changing digital world.
             </p>
-              
+
             <div className="flex flex-wrap items-center gap-sm pt-xs">
-              <Link
-                href="#contact"
-                className="inline-flex items-center justify-center gap-xs h-[44px] px-lg bg-canvas hover:bg-surface-card-elevated text-ink font-button text-button rounded-pill transition-colors duration-state-change"
-              >
-                <span>Start Your Build</span>
-              </Link>
+              <GalaxyButton href="#contact">Start Your Build</GalaxyButton>
 
               <Link
                 href="#services"
@@ -65,10 +71,10 @@ export function HeroSection() {
               <div className="col-span-8 flex flex-col items-start gap-sm">
                 <div className="flex flex-col gap-xxs">
                   <h2 className="font-title text-title-sm text-ink">
-                    Custom ERP &amp; Applied AI
+                    Modernize. Automate. Scale.
                   </h2>
                   <p className="font-body text-body-sm text-body">
-                    Unified operational platforms, workflow automation, and cloud-ready systems.
+                    Future-ready digital systems engineered for operational agility, applied intelligence, and lasting growth.
                   </p>
                 </div>
                 <Link
@@ -94,24 +100,83 @@ export function HeroSection() {
                   <Icon name="public" className="w-[20px] h-[20px] text-primary" />
                   <span className="font-code text-code text-muted">DELIVERY</span>
                 </div>
-                <div className="flex flex-col gap-xxs">
+                <div className="flex flex-col gap-xs">
                   <span className="font-display text-display-sm text-ink tabular-nums">
-                    11 Countries
+                    8 Countries
                   </span>
-                  <span className="font-caption text-caption text-body">
-                    UK · US · AE · HK · BE · NL · DE · ES · IT · DK · FR
-                  </span>
+                  <div
+                    className="grid grid-cols-8 w-full items-center pt-xxs"
+                    aria-label="8 global delivery countries"
+                  >
+                    {GLOBAL_HUBS.map((hub) => (
+                      <span
+                        key={hub.code}
+                        tabIndex={0}
+                        role="img"
+                        aria-label={hub.name}
+                        className="avatar-stack-item group/avatar relative flex items-center justify-center focus:outline-none hover:z-20 focus-visible:z-20 cursor-pointer"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-xs opacity-0 translate-y-1 group-hover/avatar:opacity-100 group-hover/avatar:translate-y-0 group-focus-visible/avatar:opacity-100 group-focus-visible/avatar:translate-y-0 transition-all duration-150 z-30"
+                        >
+                          <span className="avatar-tooltip-bubble relative inline-block px-xs py-[5px] rounded-xs bg-ink text-on-dark font-caption text-[11px] leading-none whitespace-nowrap shadow-md">
+                            {hub.name}
+                            <span className="absolute top-full left-1/2 -translate-x-1/2 -mt-[3px] w-[6px] h-[6px] rotate-45 bg-ink" />
+                          </span>
+                        </span>
+                        <CountryFlag
+                          code={hub.code}
+                          shape="circle"
+                          className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px] border border-hairline-strong/50 shadow-xs transition-transform duration-150 group-hover/avatar:scale-105"
+                        />
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               <div className="bg-canvas rounded-xl p-md border border-hairline flex flex-col justify-between gap-base">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-display-sm text-ink tabular-nums">14+</span>
-                  <Icon name="deployed_code" className="w-[20px] h-[20px] text-primary" />
+                  <Icon name="layers" className="w-[20px] h-[20px] text-primary" />
+                  <span className="font-code text-code text-muted">CAPABILITIES</span>
                 </div>
-                <div className="flex flex-col gap-xxs">
-                  <span className="font-title text-title-sm text-ink">Live Platforms</span>
-                  <span className="font-caption text-caption text-body">8 Engineering Practices</span>
+                <div className="flex flex-col gap-xs">
+                  <span className="font-display text-display-sm text-ink tabular-nums">
+                    Services
+                  </span>
+                  <div
+                    className="grid grid-cols-8 w-full items-center pt-xxs"
+                    aria-label="8 core engineering services"
+                  >
+                    {SERVICES.map((service, index) => (
+                      <span
+                        key={service.title}
+                        tabIndex={0}
+                        role="img"
+                        aria-label={service.title}
+                        className="avatar-stack-item group/avatar relative flex items-center justify-center focus:outline-none hover:z-20 focus-visible:z-20 cursor-pointer"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-xs opacity-0 translate-y-1 group-hover/avatar:opacity-100 group-hover/avatar:translate-y-0 group-focus-visible/avatar:opacity-100 group-focus-visible/avatar:translate-y-0 transition-all duration-150 z-30"
+                        >
+                          <span className="avatar-tooltip-bubble relative inline-block px-xs py-[5px] rounded-xs bg-ink text-on-dark font-caption text-[11px] leading-none whitespace-nowrap shadow-md">
+                            {service.title}
+                            <span className="absolute top-full left-1/2 -translate-x-1/2 -mt-[3px] w-[6px] h-[6px] rotate-45 bg-ink" />
+                          </span>
+                        </span>
+                        <span
+                          className={`inline-flex items-center justify-center w-[24px] h-[24px] sm:w-[28px] sm:h-[28px] rounded-full ring-2 ring-canvas shadow-xs shrink-0 transition-transform duration-150 group-hover/avatar:scale-105 ${SERVICE_AVATAR_COLORS[index % SERVICE_AVATAR_COLORS.length]}`}
+                        >
+                          <Icon
+                            name={service.icon}
+                            className="w-[13px] h-[13px] sm:w-[14px] sm:h-[14px] text-on-dark"
+                          />
+                        </span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
