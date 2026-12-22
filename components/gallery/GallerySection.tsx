@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { MediaPreview } from "@/components/ui/MediaPreview";
-import {
-  GALLERY_ITEMS,
-  type GalleryItem,
-  type GalleryTileLayout,
-} from "@/data/site-content";
+import { GALLERY_ITEMS, type GalleryTileLayout } from "@/data/site-content";
 
 const TILE_LAYOUT_CLASSES: Record<GalleryTileLayout, string> = {
   feature: "sm:col-span-2 lg:col-span-2 lg:row-span-2 aspect-[4/3] lg:aspect-auto",
@@ -22,20 +18,41 @@ const TILE_SIZES: Record<GalleryTileLayout, string> = {
 };
 
 export function GallerySection() {
-  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selectedItem = selectedIndex !== null ? GALLERY_ITEMS[selectedIndex] : null;
+
+  const showPrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
+    );
+  }, []);
+
+  const showNext = useCallback(() => {
+    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % GALLERY_ITEMS.length));
+  }, []);
 
   useEffect(() => {
-    if (!selectedItem) return;
+    if (selectedIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setSelectedItem(null);
+        setSelectedIndex(null);
+      } else if (event.key === "ArrowLeft") {
+        showPrev();
+      } else if (event.key === "ArrowRight") {
+        showNext();
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedItem]);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedIndex, showPrev, showNext]);
 
   return (
     <>
@@ -56,13 +73,13 @@ export function GallerySection() {
 
           {/* 4-Column x 3-Row Symmetrical Bento Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[220px] gap-base">
-            {GALLERY_ITEMS.map((item) => {
+            {GALLERY_ITEMS.map((item, index) => {
               const isFeature = item.layout === "feature";
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setSelectedItem(item)}
+                  onClick={() => setSelectedIndex(index)}
                   aria-label={`Preview ${item.title} (${item.tag})`}
                   className={`group relative ${TILE_LAYOUT_CLASSES[item.layout]} rounded-xl overflow-hidden border border-hairline bg-surface-card text-left cursor-pointer`}
                 >
@@ -109,44 +126,80 @@ export function GallerySection() {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
+      {/* Blurred Backdrop Lightbox Modal */}
       {selectedItem ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
-          onClick={() => setSelectedItem(null)}
-          className="fixed inset-0 z-50 bg-ink/90 p-lg flex items-center justify-center"
+          onClick={() => setSelectedIndex(null)}
+          className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-xl px-lg py-xl sm:px-xxl flex flex-col items-center justify-center"
         >
+          {/* Floating Close Button (Top-Right) */}
+          <button
+            type="button"
+            aria-label="Close image preview"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedIndex(null);
+            }}
+            className="absolute top-base right-base sm:top-lg sm:right-lg z-20 inline-flex items-center justify-center w-[42px] h-[42px] rounded-full bg-on-dark/15 hover:bg-on-dark/25 border border-on-dark/20 text-on-dark backdrop-blur-md transition-colors duration-state-change cursor-pointer"
+          >
+            <Icon name="close" className="w-icon h-icon" />
+          </button>
+
+          {/* Previous Image Arrow (Left) */}
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={(event) => {
+              event.stopPropagation();
+              showPrev();
+            }}
+            className="absolute left-sm sm:left-lg top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-[42px] h-[42px] rounded-full bg-on-dark/15 hover:bg-on-dark/25 border border-on-dark/20 text-on-dark backdrop-blur-md transition-colors duration-state-change cursor-pointer"
+          >
+            <Icon name="chevron_left" className="w-icon h-icon" />
+          </button>
+
+          {/* Next Image Arrow (Right) */}
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={(event) => {
+              event.stopPropagation();
+              showNext();
+            }}
+            className="absolute right-sm sm:right-lg top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-[42px] h-[42px] rounded-full bg-on-dark/15 hover:bg-on-dark/25 border border-on-dark/20 text-on-dark backdrop-blur-md transition-colors duration-state-change cursor-pointer"
+          >
+            <Icon name="chevron_right" className="w-icon h-icon" />
+          </button>
+
+          {/* Centered Floating Image & Caption */}
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-4xl bg-canvas rounded-xl overflow-hidden border border-hairline"
+            className="w-full max-w-4xl flex flex-col items-center gap-lg px-lg sm:px-xxl"
           >
-            <div className="flex items-center justify-between px-lg py-base border-b border-hairline">
-              <div className="flex items-center gap-sm">
-                <span className="font-caption text-caption-uppercase text-primary uppercase">
-                  {selectedItem.tag}
-                </span>
-                <span id="lightbox-title" className="font-title text-title-md text-ink">
-                  {selectedItem.title}
-                </span>
-              </div>
-              <button
-                type="button"
-                aria-label="Close image preview"
-                onClick={() => setSelectedItem(null)}
-                className="inline-flex items-center justify-center w-[36px] h-[36px] rounded-md bg-surface-card hover:bg-surface-card-elevated border border-hairline-strong text-ink transition-colors duration-state-change cursor-pointer"
-              >
-                <Icon name="close" className="w-icon h-icon" />
-              </button>
-            </div>
-            <div className="relative aspect-video bg-canvas-deep overflow-hidden">
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-ink shadow-2xl border border-on-dark/10">
               <MediaPreview
                 src={selectedItem.imageSrc}
                 alt={selectedItem.imageAlt}
                 sizes="(max-width: 1024px) 100vw, 896px"
+                priority
                 fallbackLabel={selectedItem.title}
+                className="object-cover"
               />
+            </div>
+
+            <div className="flex flex-col items-center text-center gap-xs max-w-xl">
+              <span className="px-sm py-xxs rounded-pill bg-on-dark/15 border border-on-dark/15 font-caption text-caption-uppercase text-on-dark/90 uppercase">
+                {selectedItem.tag}
+              </span>
+              <h2 id="lightbox-title" className="font-display text-display-sm text-on-dark">
+                {selectedItem.title}
+              </h2>
+              <p className="font-body text-body-sm text-on-dark/80 text-pretty">
+                {selectedItem.imageAlt}
+              </p>
             </div>
           </div>
         </div>

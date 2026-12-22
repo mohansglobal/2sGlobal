@@ -16,6 +16,8 @@ export type IconName =
   | "architecture"
   | "arrow_forward"
   | "arrow_back"
+  | "chevron_left"
+  | "chevron_right"
   | "auto_awesome"
   | "engineering"
   | "layers"
@@ -286,7 +288,7 @@ export const ABOUT_PILLARS: PillarItem[] = [
   {
     title: "Multi-Region Delivery",
     description:
-      "Follow-the-sun engineering and consulting across USA, UK, UAE, Hong Kong, Belgium, Netherlands, Germany, Spain, Italy, Denmark, and France.",
+      "Follow-the-sun engineering and consulting led from our UK headquarters across UK, USA, UAE, Hong Kong, Belgium, Netherlands, Germany, Spain, Italy, Denmark, and France.",
   },
   {
     title: "Production-First Rigor",
@@ -759,8 +761,8 @@ export const TEAM_PRACTICES: TeamPracticeItem[] = [
 ];
 
 export const GLOBAL_HUBS: GlobalHubItem[] = [
-  { code: "US", name: "USA" },
   { code: "GB", name: "UK" },
+  { code: "US", name: "USA" },
   { code: "AE", name: "UAE" },
   { code: "HK", name: "Hong Kong" },
   { code: "BE", name: "Belgium" },
@@ -779,32 +781,32 @@ export const CONTACT_MAP_MEDIA = {
 } as const;
 
 export const CONTACT_DETAILS = {
-  location: "871 US Highway 202N #79 Hillsborough, NJ 08876",
+  location: "37, Green Street, London, E7 8DA, United Kingdom",
   email: "hello@2sglobal.co",
 } as const;
 
 export const CONTACT_HUBS: ContactHubItem[] = [
   {
-    id: "usa",
-    code: "US",
-    name: "USA",
-    pinCode: "USA",
-    cardLabel: "USA Headquarters",
-    address: "871 US Highway 202N #79 Hillsborough, NJ 08876",
-    hasPhysicalOffice: true,
-    pinLeft: "24%",
-    pinTop: "38%",
-  },
-  {
     id: "uk",
     code: "GB",
     name: "UK",
     pinCode: "UK",
-    cardLabel: "United Kingdom Hub",
+    cardLabel: "UK Headquarters",
     address: "37, Green Street, London, E7 8DA, United Kingdom",
     hasPhysicalOffice: true,
     pinLeft: "45%",
     pinTop: "26%",
+  },
+  {
+    id: "usa",
+    code: "US",
+    name: "USA",
+    pinCode: "USA",
+    cardLabel: "USA Regional Hub",
+    address: "871 US Highway 202N #79 Hillsborough, NJ 08876",
+    hasPhysicalOffice: true,
+    pinLeft: "24%",
+    pinTop: "38%",
   },
   {
     id: "uae",
@@ -2656,7 +2658,7 @@ export const ABOUT_OVERVIEW_PILLARS: PillarItem[] = [
 ];
 
 export const ABOUT_FOOTPRINT_STATS: AboutStatItem[] = [
-  { value: "USA", label: "NJ Headquarters" },
+  { value: "UK", label: "London Headquarters" },
   { value: "11", label: "Global Markets" },
   { value: "100+", label: "ERP Applications" },
   { value: "10+ Yrs", label: "Process Automation" },

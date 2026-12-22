@@ -15,7 +15,12 @@ export function GlobalOfficesSection() {
               className="bg-canvas border border-hairline rounded-xl p-lg flex flex-col items-center text-center gap-sm"
             >
               <CountryFlag code={hub.code} className="w-[36px] h-[24px]" />
-              <h3 className="font-title text-title-sm text-ink">{hub.name}</h3>
+              <div className="flex flex-col items-center gap-xxs">
+                <span className="font-caption text-caption-uppercase text-primary uppercase">
+                  {hub.cardLabel}
+                </span>
+                <h3 className="font-title text-title-sm text-ink">{hub.name}</h3>
+              </div>
               <p className="font-body text-body-sm text-body">{hub.address}</p>
             </article>
           ))}
@@ -26,9 +31,9 @@ export function GlobalOfficesSection() {
             <span className="font-caption text-caption-uppercase text-muted uppercase">
               European Delivery &amp; Client Markets
             </span>
-            <span className="font-caption text-caption text-muted">
+            {/* <span className="font-caption text-caption text-muted">
               Supported by our international engineering hubs
-            </span>
+            </span> */}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-sm items-stretch">
@@ -39,7 +44,7 @@ export function GlobalOfficesSection() {
               >
                 <CountryFlag code={hub.code} className="w-[36px] h-[24px]" />
                 <h3 className="font-title text-title-sm text-ink">{hub.name}</h3>
-                <span className="font-caption text-caption text-muted">Regional Delivery</span>
+                {/* <span className="font-caption text-caption text-muted">Regional Delivery</span> */}
               </article>
             ))}
           </div>

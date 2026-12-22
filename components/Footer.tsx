@@ -63,7 +63,7 @@ export function Footer() {
 
           <div className="flex flex-col gap-sm">
             <h4 className="font-title text-title-sm text-ink">Global Hubs</h4>
-            <span className="font-body text-body-sm text-body">USA · UK · UAE · Hong Kong</span>
+            <span className="font-body text-body-sm text-body">UK · USA · UAE · Hong Kong</span>
             <span className="font-body text-body-sm text-body">
               Belgium · Netherlands · Germany
             </span>

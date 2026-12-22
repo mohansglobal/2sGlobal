@@ -7,7 +7,7 @@ import { GlobalOfficesSection } from "@/components/contact/GlobalOfficesSection"
 import { CONTACT_HUBS, type ContactHubId } from "@/data/site-content";
 
 export function ContactPageClient() {
-  const [selectedHubId, setSelectedHubId] = useState<ContactHubId>("usa");
+  const [selectedHubId, setSelectedHubId] = useState<ContactHubId>("uk");
   const activeHub = CONTACT_HUBS.find((hub) => hub.id === selectedHubId) ?? CONTACT_HUBS[0];
 
   return (

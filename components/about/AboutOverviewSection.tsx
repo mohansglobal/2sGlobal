@@ -22,7 +22,7 @@ export function AboutOverviewSection() {
                 Built to Scale. Engineered to Last.
               </h1>
               <p className="font-body text-body-md text-body max-w-prose text-pretty">
-                Headquartered in New Jersey, USA, we are a digital transformation partner
+                Headquartered in London, United Kingdom, we are a digital transformation partner
                 empowering businesses worldwide with scalable software, enterprise ERP systems,
                 and intelligent automation.
               </p>

@@ -99,7 +99,7 @@ export function HeroSection() {
                     11 Countries
                   </span>
                   <span className="font-caption text-caption text-body">
-                    US · UK · AE · HK · BE · NL · DE · ES · IT · DK · FR
+                    UK · US · AE · HK · BE · NL · DE · ES · IT · DK · FR
                   </span>
                 </div>
               </div>

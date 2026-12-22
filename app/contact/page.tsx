@@ -6,7 +6,7 @@ import { Navbar } from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "2S Global Technologies Ltd. — Contact Us",
   description:
-    "Connect with 2S Global Technologies Ltd. across USA, UK, UAE, Hong Kong, Belgium, Netherlands, Germany, Spain, Italy, Denmark, and France.",
+    "Headquartered in London, UK — connect with 2S Global Technologies Ltd. across UK, USA, UAE, Hong Kong, Belgium, Netherlands, Germany, Spain, Italy, Denmark, and France.",
 };
 
 export default function ContactPage() {

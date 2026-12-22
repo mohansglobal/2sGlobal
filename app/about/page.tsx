@@ -8,7 +8,7 @@ import { Navbar } from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "2S Global Technologies Ltd. — About Us",
   description:
-    "Headquartered in New Jersey, USA, 2S Global Technologies delivers enterprise software, ERP systems, and intelligent automation across 12 countries.",
+    "Headquartered in London, United Kingdom, 2S Global Technologies delivers enterprise software, ERP systems, and intelligent automation across 11 global markets.",
 };
 
 /**

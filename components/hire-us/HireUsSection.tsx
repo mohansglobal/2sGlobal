@@ -126,22 +126,34 @@ export function HireUsSection() {
                   </div>
                 </div>
 
-                {/* Top-Right Bento Tile: Forest Green Accent Card */}
-                <div className="bg-canvas text-primary rounded-xl p-md border border-primary-glow/40 flex flex-col justify-between gap-base">
-                  <div className="flex items-center justify-between">
-                    <Icon name="groups" className="w-[22px] h-[22px] text-primary" />
-                    <span className="font-code text-code px-xs py-xxs rounded-pill bg-on-primary/15 text-primary">
-                      FLEXIBLE
-                    </span>
+                {/* Top-Right Bento Tile: Hiring Models & Readiness */}
+                <div className="bg-canvas rounded-xl p-md border border-hairline flex flex-col justify-between gap-sm">
+                  <div className="flex items-center justify-between gap-xs">
+                    <div className="flex items-center gap-xs">
+                      <span className="w-[28px] h-[28px] rounded-md bg-surface-card-elevated border border-hairline flex items-center justify-center text-primary shrink-0">
+                        <Icon name="groups" className="w-[16px] h-[16px]" />
+                      </span>
+                      <span className="font-title text-title-sm text-ink">Hiring Models</span>
+                    </div>
+                   
                   </div>
-                  <div className="flex flex-col gap-xxs">
-                    <span className="font-title text-title-md text-ink">
-                      Dedicated Pods
-                    </span>
-                    <span className="font-caption text-caption text-body">
-                      Embedded or Full Squads
-                    </span>
-                  </div>
+
+                  <ul className="flex flex-col gap-xxs">
+                    {HIRE_ENGAGEMENT_MODELS.map((model) => (
+                      <li
+                        key={model.title}
+                        className="flex items-center gap-xs font-caption text-caption text-body"
+                      >
+                        <Icon
+                          name="check_circle"
+                          className="w-[14px] h-[14px] text-primary shrink-0"
+                        />
+                        <span className="truncate">{model.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                 
                 </div>
 
                 {/* Bottom Wide Bento Tile: 11 Global Hubs Flag Strip */}
