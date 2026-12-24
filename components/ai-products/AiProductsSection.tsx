@@ -3,14 +3,10 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { AI_PRODUCTS } from "@/data/site-content";
 
-const TOP_NOTCH_CLIP = "polygon(0 0, 100% 0, calc(100% - 10px) 100%, 10px 100%)";
-const BOTTOM_NOTCH_CLIP = "polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%)";
-
-
 /**
- * 4-per-row showcase of in-house AI products using chamfered image-bezel cards
- * styled with the 2S Global alabaster & emerald design system.
- **/
+ * 4-per-row showcase of in-house AI products styled with the
+ * 2S Global alabaster & emerald design system.
+ */
 export function AiProductsSection() {
   return (
     <section className="relative py-xl bg-canvas">
@@ -37,15 +33,15 @@ export function AiProductsSection() {
           </Link>
         </header>
 
-        {/* 4-per-row Beveled Image Card Grid */}
+        {/* 4-per-row Card Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-base items-stretch">
           {AI_PRODUCTS.map((product) => (
             <article
               key={product.id}
-              className="group flex flex-col rounded-xl bg-surface-card border border-hairline p-sm transition-all duration-300 hover:border-primary/45 hover:-translate-y-1 hover:shadow-md"
+              className="group flex flex-col rounded-xl bg-surface-card border border-hairline overflow-hidden transition-all duration-300 hover:border-primary/45 hover:-translate-y-1 hover:shadow-md"
             >
-              {/* Framed Product Visual with Chamfered Top & Bottom Notches */}
-              <div className="relative h-[160px] w-full rounded-lg overflow-hidden bg-canvas-deep">
+              {/* Full-bleed Product Visual (no top/left/right gap) */}
+              <div className="relative h-[160px] w-full overflow-hidden bg-canvas-deep border-b border-hairline">
                 {product.image ? (
                   <Image
                     src={product.image}
@@ -62,28 +58,13 @@ export function AiProductsSection() {
                     <Icon name={product.icon} className="w-[28px] h-[28px]" />
                   </div>
                 )}
-
-                
-                
-                
               </div>
 
               {/* Card Body */}
-              <div className="pt-sm px-[4px] pb-[4px] flex flex-col flex-1 gap-sm">
-                <div className="flex flex-col gap-[4px]">
-                  <h2 className="font-title text-title-md text-ink tracking-tight">
-                    {product.name}
-                  </h2>
-                  <div className="flex items-center gap-xs">
-                    {/* <span className="w-[18px] h-[18px] rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-                      <Icon name={product.icon} className="w-[10px] h-[10px]" />
-                    </span> */}
-                    
-                    {/* <span className="font-caption text-[12px] uppercase tracking-wider text-muted">
-                      2S Global
-                    </span> */}
-                  </div>
-                </div>
+              <div className="p-sm flex flex-col flex-1 gap-sm">
+                <h2 className="font-title text-title-md text-ink tracking-tight">
+                  {product.name}
+                </h2>
 
                 {/* Nested Elevated Info Container */}
                 <div className="flex-1 rounded-lg bg-surface-card-elevated border border-hairline p-sm flex flex-col justify-between gap-sm">
@@ -91,13 +72,10 @@ export function AiProductsSection() {
                     {product.description}
                   </p>
 
-                  <div className="pt-xs border-t border-hairline flex items-center justify-between gap-xs">
-                    <span className="font-code text-[11px] text-muted uppercase">
-                      Enterprise Ready
-                    </span>
+                  <div className="pt-xs border-t border-hairline">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-xs font-button text-[13px] text-primary hover:text-primary-active transition-colors duration-state-change"
+                      className="w-full inline-flex items-center justify-between gap-xs font-button text-[13px] text-primary hover:text-primary-active transition-colors duration-state-change"
                     >
                       <span>Book Demo</span>
                       <Icon name="arrow_forward" className="w-[14px] h-[14px]" />

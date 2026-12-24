@@ -21,7 +21,7 @@ export function ContactFormSection({
   onSelectHub,
 }: ContactFormSectionProps) {
   const { status, feedback, isSubmitting, handleSubmit } = useContactForm({
-    subject: "2S Global — Contact Page Inquiry",
+    subject: "2S Global — Contact Inquiry",
     successMessage: "Message sent. Our regional team will respond shortly.",
   });
   const selectedHub =
@@ -179,17 +179,15 @@ export function ContactFormSection({
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => onSelectHub(hub.id)}
-                    className={`flex flex-col items-center gap-[3px] p-[6px] rounded-md bg-canvas border transition-colors duration-state-change cursor-pointer ${
-                      isSelected
+                    className={`flex flex-col items-center gap-[3px] p-[6px] rounded-md bg-canvas border transition-colors duration-state-change cursor-pointer ${isSelected
                         ? "border-primary text-ink"
                         : "border-hairline hover:border-hairline-strong text-body"
-                    }`}
+                      }`}
                   >
                     <CountryFlag code={hub.code} className="w-[24px] h-[17px]" />
                     <span
-                      className={`font-caption text-[11px] leading-tight ${
-                        isSelected ? "text-ink" : "text-body"
-                      }`}
+                      className={`font-caption text-[11px] leading-tight ${isSelected ? "text-ink" : "text-body"
+                        }`}
                     >
                       {hub.name}
                     </span>
@@ -259,11 +257,10 @@ export function ContactFormSection({
                 </button>
                 {status === "success" || status === "error" ? (
                   <span
-                    className={`font-body text-body-sm ${
-                      status === "success"
+                    className={`font-body text-body-sm ${status === "success"
                         ? "text-semantic-success"
                         : "text-semantic-error"
-                    }`}
+                      }`}
                     role="status"
                   >
                     {feedback}

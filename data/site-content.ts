@@ -260,6 +260,7 @@ export interface DetailedServiceItem {
   categoryLabel: string;
   icon: IconName;
   description: string;
+  image?: string;
 }
 
 export const HERO_MEDIA = {
@@ -2504,6 +2505,15 @@ export const SERVICE_FILTERS: { id: "all" | ServiceCategoryId; label: string }[]
 
 export const DETAILED_SERVICES: DetailedServiceItem[] = [
   {
+    id: "custom-software-development",
+    title: "Custom Software Development",
+    category: "platforms",
+    categoryLabel: "Platforms",
+    icon: "terminal",
+    description:
+      "Full-stack web applications, resilient APIs, and distributed backend platforms built for high availability.",
+  },
+  {
     id: "ecommerce-application",
     title: "E-Commerce Application",
     category: "platforms",
@@ -2511,6 +2521,7 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
     icon: "shopping_bag",
     description:
       "Tailored online storefronts engineered for conversion, inventory sync, and seamless checkout.",
+    image: "/images/service-ecommerce-poster.jpg",
   },
   {
     id: "mobile-apps-development",
@@ -2531,15 +2542,6 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       "Scalable, secure enterprise resource planning systems unifying finance, supply chain, and operations.",
   },
   {
-    id: "tailor-made-solutions",
-    title: "Tailor-Made Solutions",
-    category: "platforms",
-    categoryLabel: "Platforms",
-    icon: "architecture",
-    description:
-      "Custom-built software applications designed around your exact operational workflows and compliance needs.",
-  },
-  {
     id: "ai-machine-learning",
     title: "AI & Machine Learning",
     category: "ai-growth",
@@ -2558,31 +2560,31 @@ export const DETAILED_SERVICES: DetailedServiceItem[] = [
       "Technical SEO, PPC, and performance campaigns engineered to grow qualified visibility and leads.",
   },
   {
-    id: "on-demand-hiring",
-    title: "On-Demand Hiring Resources",
-    category: "augmentation",
-    categoryLabel: "Staffing",
-    icon: "person_add",
-    description:
-      "Vetted developers, designers, and QA engineers ready to accelerate your delivery roadmap.",
-  },
-  {
-    id: "flexible-engagement-models",
-    title: "Flexible Engagement Models",
-    category: "augmentation",
-    categoryLabel: "Staffing",
-    icon: "tune",
-    description:
-      "Adaptable retainers spanning short-term sprints to dedicated long-term product squads.",
-  },
-  {
-    id: "seamless-team-integration",
-    title: "Seamless Team Integration",
+    id: "dedicated-engineering-teams",
+    title: "Dedicated Engineering Teams",
     category: "augmentation",
     categoryLabel: "Staffing",
     icon: "groups",
     description:
-      "Embedded specialists aligned directly with your engineering tools, sprint cadence, and goals.",
+      "Vetted developers, solution architects, and QA specialists integrated smoothly into your sprint cadence.",
+  },
+  {
+    id: "tailor-made-solutions",
+    title: "Tailor-Made Enterprise Solutions",
+    category: "platforms",
+    categoryLabel: "Platforms",
+    icon: "architecture",
+    description:
+      "Custom-built software applications designed around your exact operational workflows and compliance needs.",
+  },
+  {
+    id: "cloud-devops-qa",
+    title: "Cloud, DevOps & QA",
+    category: "platforms",
+    categoryLabel: "Platforms",
+    icon: "verified_user",
+    description:
+      "Automated CI/CD delivery pipelines, resilient cloud architecture, and continuous quality assurance.",
   },
 ];
 
@@ -2948,7 +2950,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Smart website chatbot that answers customer questions, understands business information and generates leads 24/7.",
     icon: "hub",
-    image: "/images/ai-chatgenius.jpg",
+    image: "/images/ai-chatgenius-poster.jpg",
   },
   {
     id: "voicepilot-ai",
@@ -2957,7 +2959,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "AI-powered calling assistant that makes and receives phone calls, speaks naturally and handles customer conversations.",
     icon: "campaign",
-    image: "/images/ai-voicepilot.jpg",
+    image: "/images/ai-voicepilot-poster.jpg",
   },
   {
     id: "whatsflow-ai",
@@ -2966,7 +2968,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "WhatsApp-based AI assistant for customer support, automated responses, lead qualification and appointment bookings.",
     icon: "groups",
-    image: "",
+    image: "/images/ai-whatsflow-poster.jpg",
   },
   {
     id: "bookmate-ai",
@@ -2975,7 +2977,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Conversational booking assistant that schedules appointments, checks availability, sends reminders and manages cancellations.",
     icon: "check_circle",
-    image: "",
+    image: "/images/ai-bookmate-poster.jpg",
   },
   {
     id: "callreach-ai",
@@ -2984,7 +2986,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Automates outbound calling campaigns for lead generation, customer follow-ups, surveys and appointment confirmations.",
     icon: "terminal",
-    image: "/images/ai-callreach.jpg",
+    image: "/images/ai-callreach-poster.jpg",
   },
   {
     id: "meetscribe-ai",
@@ -2993,7 +2995,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Converts voice conversations and meetings into transcripts, summaries, action items and searchable records.",
     icon: "layers",
-    image: "/images/ai-meetscribe.jpg",
+    image: "/images/ai-meetscribe-poster.jpg",
   },
   {
     id: "shopassist-ai",
@@ -3002,7 +3004,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Conversational shopping assistant that recommends products, answers product questions and helps customers complete purchases.",
     icon: "shopping_bag",
-    image: "/images/ai-shopassist.jpg",
+    image: "/images/ai-shopassist-poster.jpg",
   },
   {
     id: "linguabot-ai",
@@ -3011,7 +3013,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Multilingual chatbot and voice assistant that communicates with customers in different languages.",
     icon: "language",
-    image: "/images/ai-linguabot.jpg",
+    image: "/images/ai-linguabot-poster.jpg",
   },
   {
     id: "estatebot-ai",
@@ -3020,7 +3022,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "AI property assistant that answers listing inquiries, qualifies buyers, collects requirements and schedules property viewings.",
     icon: "location_on",
-    image: "/images/ai-estatebot.jpg",
+    image: "/images/ai-estatebot-poster.jpg",
   },
   {
     id: "leadgenie-ai",
@@ -3029,7 +3031,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Engages website visitors, asks qualifying questions, scores prospects and automatically transfers qualified leads to sales teams.",
     icon: "auto_awesome",
-    image: "/images/ai-leadgenie.jpg",
+    image: "/images/ai-leadgenie-poster.jpg",
   },
   {
     id: "reception-ai",
@@ -3038,7 +3040,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Virtual receptionist that answers incoming calls, handles FAQs, routes calls and captures messages when staff are unavailable.",
     icon: "support_agent",
-    image: "/images/ai-receptionai.jpg",
+    image: "/images/ai-receptionai-poster.jpg",
   },
   {
     id: "callinsight-ai",
@@ -3047,6 +3049,6 @@ export const AI_PRODUCTS: AiProductItem[] = [
     description:
       "Analyzes recorded calls, identifies customer sentiment, extracts important information and generates call quality reports.",
     icon: "neurology",
-    image: "/images/ai-callinsight.jpg",
+    image: "/images/ai-callinsight-poster.jpg",
   },
 ];
