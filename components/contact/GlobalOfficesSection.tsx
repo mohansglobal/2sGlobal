@@ -2,9 +2,11 @@ import { CountryFlag } from "@/components/ui/CountryFlag";
 import { CONTACT_HUBS } from "@/data/site-content";
 
 export function GlobalOfficesSection() {
+
+
   const physicalOffices = CONTACT_HUBS.filter((hub) => hub.hasPhysicalOffice);
   const europeanMarkets = CONTACT_HUBS.filter((hub) => !hub.hasPhysicalOffice);
-
+  
   return (
     <section aria-label="Global offices and regional markets" className="py-xxl bg-surface-card">
       <div className="container-page flex flex-col gap-xl">
@@ -36,7 +38,7 @@ export function GlobalOfficesSection() {
             </span> */}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-sm items-stretch">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-base items-stretch">
             {europeanMarkets.map((hub) => (
               <article
                 key={hub.id}

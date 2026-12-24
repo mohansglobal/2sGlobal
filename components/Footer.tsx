@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { NAV_LINKS } from "@/data/site-content";
 
 export function Footer() {
   return (
@@ -16,29 +17,17 @@ export function Footer() {
 
           <div className="flex flex-col gap-sm">
             <h4 className="font-title text-title-sm text-ink">Navigation</h4>
-            <Link href="/#home" className="font-body text-body-sm text-body hover:text-ink">
-              Home
-            </Link>
-            <Link href="/about" className="font-body text-body-sm text-body hover:text-ink">
-              About
-            </Link>
-            {/* <Link href="/products" className="font-body text-body-sm text-body hover:text-ink">
-              Products
-            </Link>
-            <Link href="/case-studies" className="font-body text-body-sm text-body hover:text-ink">
-              Case Studies
-            </Link> */}
-            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
-              Services
-            </Link>
-            <Link href="/team" className="font-body text-body-sm text-body hover:text-ink">
-              Our Team
-            </Link>
-            <Link href="/gallery" className="font-body text-body-sm text-body hover:text-ink">
-              Gallery
-            </Link>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-body text-body-sm text-body hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
-
+              
           <div className="flex flex-col gap-sm">
             <h4 className="font-title text-title-sm text-ink">Services</h4>
             <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
@@ -80,14 +69,9 @@ export function Footer() {
           <p className="font-caption text-caption text-muted">
             © 2026 2S Global Technologies Ltd. All rights reserved.
           </p>
-          <div className="flex items-center gap-lg">
-            <Link href="/contact" className="font-caption text-caption text-muted hover:text-ink">
-              Privacy Policy
-            </Link>
-            <Link href="/contact" className="font-caption text-caption text-muted hover:text-ink">
-              Terms &amp; Conditions
-            </Link>
-          </div>
+          <span className="font-caption text-caption text-muted">
+            London, United Kingdom
+          </span>
         </div>
       </div>
     </footer>

@@ -192,7 +192,7 @@
     background-color: var(--color-primary);
     color: var(--color-on-primary);
   }
-
+  
   :where(a, button, input, textarea, select, [tabindex]):focus-visible {
     outline: 2px solid var(--color-primary-glow);
     outline-offset: 2px;
@@ -347,13 +347,13 @@
 .tech-marquee-track {
   display: flex;
   width: max-content;
-  animation: tech-marquee 38s linear infinite;
+  animation: tech-marquee 72s linear infinite;
   will-change: transform;
 }
 
 .tech-marquee-reverse {
   animation-direction: reverse;
-  animation-duration: 42s;
+  animation-duration: 78s;
 }
 
 .hub-marquee-track {

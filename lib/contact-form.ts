@@ -2,21 +2,27 @@
 
 import { useState, type FormEvent } from "react";
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const WEB3FORMS_ACCESS_KEY = "3b38e427-4670-4f01-ade4-79fa2a5cf455";
+const EMAIL_API_ENDPOINT = "/api/send-email";
 
 export type FormSubmitStatus = "idle" | "submitting" | "success" | "error";
 
-interface UseWeb3FormOptions {
+interface UseContactFormOptions {
   subject: string;
   successMessage: string;
 }
 
+function formatSubmissionText(fields: Record<string, string>): string {
+  return Object.entries(fields)
+    .filter(([, value]) => value.trim().length > 0)
+    .map(([key, value]) => `${key}: ${value}`)
+    .join("\n");
+}
+
 /**
- * Shared client hook for submitting inquiry forms through Web3Forms
+ * Shared client hook for submitting inquiry forms to the Next.js Nodemailer API route
  * with unified loading, success, and error state management.
  */
-export function useWeb3Form({ subject, successMessage }: UseWeb3FormOptions) {
+export function useContactForm({ subject, successMessage }: UseContactFormOptions) {
   const [status, setStatus] = useState<FormSubmitStatus>("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -34,14 +40,24 @@ export function useWeb3Form({ subject, successMessage }: UseWeb3FormOptions) {
     setFeedback("");
 
     const formData = new FormData(form);
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formData.append("subject", subject);
-    formData.append("from_name", "2S Global Website");
+    const fields: Record<string, string> = {};
+    formData.forEach((value, key) => {
+      if (typeof value === "string") {
+        fields[key] = value;
+      }
+    });
 
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const response = await fetch(EMAIL_API_ENDPOINT, {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          subject,
+          replyTo: fields.email || undefined,
+          message: formatSubmissionText(fields),
+        }),
       });
       const data = (await response.json()) as {
         success?: boolean;

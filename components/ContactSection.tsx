@@ -1,10 +1,10 @@
 "use client";
 
 import { Icon } from "@/components/ui/Icon";
-import { useWeb3Form } from "@/lib/web3forms";
+import { useContactForm } from "@/lib/contact-form";
 
 export function ContactSection() {
-  const { status, feedback, isSubmitting, handleSubmit } = useWeb3Form({
+  const { status, feedback, isSubmitting, handleSubmit } = useContactForm({
     subject: "2S Global — Project Inquiry",
     successMessage:
       "Thank you — your brief has been received and an engineering lead will reach out shortly.",
@@ -32,12 +32,12 @@ export function ContactSection() {
               <div className="flex items-center gap-sm">
                 <Icon name="language" className="w-[20px] h-[20px] text-ink" />
                 <a
-                  href="https://www.2sglobal.co/"
+                  href="https://www.2sglobal.uk"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-sm text-body-strong hover:text-primary transition-colors duration-state-change"
                 >
-                    https://www.2sglobal.co/
+                    https://www.2sglobal.uk
                 </a>
               </div>
               <div className="flex items-center gap-sm">

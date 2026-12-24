@@ -30,7 +30,7 @@ export function AboutSection() {
               replace fragmented tools with dependable, scalable software built for long-term
               growth.
             </p>
-
+              
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-base pt-sm">
               {ABOUT_PILLARS.map((pillar) => (
                 <div

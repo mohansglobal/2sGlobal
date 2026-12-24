@@ -1,34 +1,21 @@
-"use client";
-
-import { useState } from "react";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { GLOBAL_HUBS, type GlobalHubItem } from "@/data/site-content";
 
-function HubCard({ hub }: { hub: GlobalHubItem }) {
+function CountryItem({ hub }: { hub: GlobalHubItem }) {
   return (
-    <div className="group shrink-0 min-w-[230px] bg-surface-card hover:bg-canvas border border-hairline hover:border-primary/40 rounded-xl px-lg py-md flex items-center justify-between gap-base transition-all duration-300 ease-out hover:-translate-y-1">
-      <div className="flex items-center gap-sm">
-        <div className="transition-transform duration-300 ease-out group-hover:scale-105">
-          <CountryFlag code={hub.code} />
-        </div>
-        <div className="flex flex-col">
-          <span className="font-title text-title-sm text-ink">{hub.name}</span>
-          <span className="font-caption text-caption text-muted">Active Hub</span>
-        </div>
-      </div>
-
-      <span className="inline-flex items-center gap-xxs px-xs py-xxs rounded-xs bg-surface-card-elevated border border-hairline font-code text-code text-primary">
-        <span className="w-[6px] h-[6px] rounded-full bg-primary animate-pulse" aria-hidden="true" />
-        {hub.code}
-      </span>
+    <div className="group shrink-0 min-w-[130px] sm:min-w-[150px] flex flex-col items-center gap-sm py-xs">
+      <CountryFlag
+        code={hub.code}
+        shape="circle"
+        className="w-[48px] h-[48px] border border-hairline-strong/50 shadow-xs transition-transform duration-300 ease-out group-hover:scale-110"
+      />
+      <span className="font-title text-title-sm text-ink whitespace-nowrap">{hub.name}</span>
     </div>
   );
 }
 
 export function GlobalPresenceSection() {
-  const [isPaused, setIsPaused] = useState(false);
-
-  // With 8 hubs (~2,000px), one set per half spans wide viewports for a seamless -50% loop.
+  // With 8 hubs (~1,500px), one set per half spans the 1200px container for a seamless -50% loop.
   const halfTrackHubs = GLOBAL_HUBS;
 
   return (
@@ -43,8 +30,6 @@ export function GlobalPresenceSection() {
               Eight Countries. Unified Engineering Quality.
             </h2>
           </div>
-
-          
         </div>
 
         <div className="tech-marquee-group relative overflow-hidden py-xs">
@@ -58,15 +43,18 @@ export function GlobalPresenceSection() {
             className="pointer-events-none absolute inset-y-0 right-0 w-xl sm:w-xxl z-10 bg-gradient-to-l from-canvas to-transparent"
           />
 
-          <div className={`hub-marquee-track ${isPaused ? "hub-marquee-paused" : ""}`}>
-            <div className="flex items-center gap-lg pr-lg shrink-0">
+          <div className="hub-marquee-track">
+            <div className="flex items-center gap-xl sm:gap-xxl pr-xl sm:pr-xxl shrink-0">
               {halfTrackHubs.map((hub, idx) => (
-                <HubCard key={`${hub.code}-a-${idx}`} hub={hub} />
+                <CountryItem key={`${hub.code}-a-${idx}`} hub={hub} />
               ))}
             </div>
-            <div className="flex items-center gap-lg pr-lg shrink-0" aria-hidden="true">
+            <div
+              className="flex items-center gap-xl sm:gap-xxl pr-xl sm:pr-xxl shrink-0"
+              aria-hidden="true"
+            >
               {halfTrackHubs.map((hub, idx) => (
-                <HubCard key={`${hub.code}-b-${idx}`} hub={hub} />
+                <CountryItem key={`${hub.code}-b-${idx}`} hub={hub} />
               ))}
             </div>
           </div>

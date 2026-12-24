@@ -9,7 +9,7 @@ import {
   CONTACT_HUBS,
   type ContactHubId,
 } from "@/data/site-content";
-import { useWeb3Form } from "@/lib/web3forms";
+import { useContactForm } from "@/lib/contact-form";
 
 interface ContactFormSectionProps {
   selectedHubId: ContactHubId;
@@ -20,7 +20,7 @@ export function ContactFormSection({
   selectedHubId,
   onSelectHub,
 }: ContactFormSectionProps) {
-  const { status, feedback, isSubmitting, handleSubmit } = useWeb3Form({
+  const { status, feedback, isSubmitting, handleSubmit } = useContactForm({
     subject: "2S Global — Contact Page Inquiry",
     successMessage: "Message sent. Our regional team will respond shortly.",
   });

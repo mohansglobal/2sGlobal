@@ -1,3 +1,4 @@
+
 export type IconName =
   | "menu"
   | "close"
@@ -41,6 +42,15 @@ export interface NavLinkItem {
   strong?: boolean;
 }
 
+export interface AiProductItem {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  icon: IconName;
+  image: string;
+}
+
 export interface PillarItem {
   title: string;
   description: string;
@@ -51,9 +61,6 @@ export interface ServiceItem {
   title: string;
   description: string;
 }
-
-
-
 
 export type TechCategoryId =
   | "frontend"
@@ -271,6 +278,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/#home", strong: true },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "AI Products", href: "/ai-products" },
   // { label: "Products", href: "/products" },
   // { label: "Case Studies", href: "/case-studies" },
   // { label: "Our Team", href: "/team" },
@@ -2912,6 +2920,8 @@ export const HIRE_TECH_STACKS: HireTechStackItem[] = [
   },
 ];
 
+
+
 export const HIRE_ENGAGEMENT_MODELS: PillarItem[] = [
   {
     title: "Embedded Specialist",
@@ -2927,5 +2937,116 @@ export const HIRE_ENGAGEMENT_MODELS: PillarItem[] = [
     title: "Flexible Retainer",
     description:
       "Scale engineering capacity up or down cleanly across product launches, legacy migrations, and ongoing feature velocity.",
+  },
+];
+
+export const AI_PRODUCTS: AiProductItem[] = [
+  {
+    id: "chatgenius-ai",
+    name: "ChatGenius AI",
+    category: "AI Chatbot",
+    description:
+      "Smart website chatbot that answers customer questions, understands business information and generates leads 24/7.",
+    icon: "hub",
+    image: "/images/ai-chatgenius.jpg",
+  },
+  {
+    id: "voicepilot-ai",
+    name: "VoicePilot AI",
+    category: "Voice AI Agent",
+    description:
+      "AI-powered calling assistant that makes and receives phone calls, speaks naturally and handles customer conversations.",
+    icon: "campaign",
+    image: "/images/ai-voicepilot.jpg",
+  },
+  {
+    id: "whatsflow-ai",
+    name: "WhatsFlow AI",
+    category: "Conversational AI",
+    description:
+      "WhatsApp-based AI assistant for customer support, automated responses, lead qualification and appointment bookings.",
+    icon: "groups",
+    image: "",
+  },
+  {
+    id: "bookmate-ai",
+    name: "BookMate AI",
+    category: "AI Booking Assistant",
+    description:
+      "Conversational booking assistant that schedules appointments, checks availability, sends reminders and manages cancellations.",
+    icon: "check_circle",
+    image: "",
+  },
+  {
+    id: "callreach-ai",
+    name: "CallReach AI",
+    category: "Outbound Voice AI",
+    description:
+      "Automates outbound calling campaigns for lead generation, customer follow-ups, surveys and appointment confirmations.",
+    icon: "terminal",
+    image: "/images/ai-callreach.jpg",
+  },
+  {
+    id: "meetscribe-ai",
+    name: "MeetScribe AI",
+    category: "Speech AI + NLP",
+    description:
+      "Converts voice conversations and meetings into transcripts, summaries, action items and searchable records.",
+    icon: "layers",
+    image: "/images/ai-meetscribe.jpg",
+  },
+  {
+    id: "shopassist-ai",
+    name: "ShopAssist AI",
+    category: "AI Shopping Assistant",
+    description:
+      "Conversational shopping assistant that recommends products, answers product questions and helps customers complete purchases.",
+    icon: "shopping_bag",
+    image: "/images/ai-shopassist.jpg",
+  },
+  {
+    id: "linguabot-ai",
+    name: "LinguaBot AI",
+    category: "Multilingual AI",
+    description:
+      "Multilingual chatbot and voice assistant that communicates with customers in different languages.",
+    icon: "language",
+    image: "/images/ai-linguabot.jpg",
+  },
+  {
+    id: "estatebot-ai",
+    name: "EstateBot AI",
+    category: "Real Estate AI",
+    description:
+      "AI property assistant that answers listing inquiries, qualifies buyers, collects requirements and schedules property viewings.",
+    icon: "location_on",
+    image: "/images/ai-estatebot.jpg",
+  },
+  {
+    id: "leadgenie-ai",
+    name: "LeadGenie AI",
+    category: "AI Lead Assistant",
+    description:
+      "Engages website visitors, asks qualifying questions, scores prospects and automatically transfers qualified leads to sales teams.",
+    icon: "auto_awesome",
+    image: "/images/ai-leadgenie.jpg",
+  },
+  {
+    id: "reception-ai",
+    name: "ReceptionAI",
+    category: "AI Receptionist",
+    description:
+      "Virtual receptionist that answers incoming calls, handles FAQs, routes calls and captures messages when staff are unavailable.",
+    icon: "support_agent",
+    image: "/images/ai-receptionai.jpg",
+  },
+  {
+    id: "callinsight-ai",
+    name: "CallInsight AI",
+    category: "Speech Analytics AI",
+    description:
+      "Analyzes recorded calls, identifies customer sentiment, extracts important information and generates call quality reports.",
+    icon: "neurology",
+    image: "/images/ai-callinsight.jpg",
   },
 ];

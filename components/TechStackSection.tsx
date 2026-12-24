@@ -1,25 +1,20 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import { TechIcon } from "@/components/ui/TechIcon";
-import { TECH_CATEGORIES, type TechCategoryId, type TechItem } from "@/data/site-content";
-
-type TechFilter = "all" | TechCategoryId;
+import { TECH_CATEGORIES, type TechItem } from "@/data/site-content";
 
 interface MarqueeItem extends TechItem {
   categoryLabel: string;
 }
 
-function TechMarqueeCard({ item }: { item: MarqueeItem }) {
+function TechMarqueeItem({ item }: { item: MarqueeItem }) {
   return (
-    <div className="shrink-0 w-[235px] bg-surface-card border border-hairline hover:border-hairline-strong rounded-xl p-md flex items-center gap-base transition-colors duration-state-change">
-      <div className="w-[42px] h-[42px] rounded-md bg-surface-card-elevated border border-hairline-strong flex items-center justify-center shrink-0">
-        <TechIcon name={item.name} className="w-[22px] h-[22px]" />
-      </div>
-      <div className="min-w-0 flex flex-col">
-        <div className="font-title text-title-sm text-ink truncate">{item.name}</div>
-        <div className="font-caption text-caption text-muted truncate">{item.subtitle}</div>
-      </div>
+    <div className="group shrink-0 min-w-[120px] sm:min-w-[136px] flex flex-col items-center gap-sm py-xs">
+      <TechIcon
+        name={item.name}
+        className="w-[38px] h-[38px] transition-transform duration-300 ease-out group-hover:scale-110"
+      />
+      <span className="font-title text-title-sm text-ink whitespace-nowrap">
+        {item.name}
+      </span>
     </div>
   );
 }
@@ -31,18 +26,10 @@ function InfiniteMarqueeRow({
   items: MarqueeItem[];
   reverse?: boolean;
 }) {
-  // Repeat items enough times inside each half so the track spans well past any viewport width.
-  const repeatCount = items.length < 8 ? 3 : 1;
-  const repeatedItems = useMemo(() => {
-    const out: MarqueeItem[] = [];
-    for (let i = 0; i < repeatCount; i += 1) {
-      out.push(...items);
-    }
-    return out;
-  }, [items, repeatCount]);
+  const repeatedItems = items.length < 8 ? [...items, ...items, ...items] : items;
 
   return (
-    <div className="tech-marquee-group relative overflow-hidden py-xxs">
+    <div className="tech-marquee-group relative overflow-hidden py-xs">
       {/* Soft edge fade masks */}
       <div
         aria-hidden="true"
@@ -54,14 +41,17 @@ function InfiniteMarqueeRow({
       />
 
       <div className={`tech-marquee-track ${reverse ? "tech-marquee-reverse" : ""}`}>
-        <div className="flex items-center gap-lg pr-lg shrink-0">
+        <div className="flex items-center gap-xl sm:gap-xxl pr-xl sm:pr-xxl shrink-0">
           {repeatedItems.map((item, idx) => (
-            <TechMarqueeCard key={`${item.name}-a-${idx}`} item={item} />
+            <TechMarqueeItem key={`${item.name}-a-${idx}`} item={item} />
           ))}
         </div>
-        <div className="flex items-center gap-lg pr-lg shrink-0" aria-hidden="true">
+        <div
+          className="flex items-center gap-xl sm:gap-xxl pr-xl sm:pr-xxl shrink-0"
+          aria-hidden="true"
+        >
           {repeatedItems.map((item, idx) => (
-            <TechMarqueeCard key={`${item.name}-b-${idx}`} item={item} />
+            <TechMarqueeItem key={`${item.name}-b-${idx}`} item={item} />
           ))}
         </div>
       </div>
@@ -70,32 +60,15 @@ function InfiniteMarqueeRow({
 }
 
 export function TechStackSection() {
-  const [activeTab, setActiveTab] = useState<TechFilter>("all");
-
-  const allItems = useMemo<MarqueeItem[]>(
-    () =>
-      TECH_CATEGORIES.flatMap((category) =>
-        category.items.map((item) => ({
-          ...item,
-          categoryLabel: category.label,
-        }))
-      ),
-    []
-  );
-
-  const primaryRow = useMemo(() => {
-    if (activeTab === "all") return allItems.slice(0, 12);
-    const category = TECH_CATEGORIES.find((cat) => cat.id === activeTab);
-    return (category?.items ?? []).map((item) => ({
+  const allItems: MarqueeItem[] = TECH_CATEGORIES.flatMap((category) =>
+    category.items.map((item) => ({
       ...item,
-      categoryLabel: category?.label ?? "",
-    }));
-  }, [activeTab, allItems]);
-
-  const secondaryRow = useMemo(
-    () => (activeTab === "all" ? allItems.slice(12) : []),
-    [activeTab, allItems]
+      categoryLabel: category.label,
+    }))
   );
+
+  const primaryRow = allItems.slice(0, 12);
+  const secondaryRow = allItems.slice(12);
 
   return (
     <section id="technology" className="py-section border-b border-hairline overflow-hidden">
@@ -114,13 +87,7 @@ export function TechStackSection() {
           </p>
         </div>
 
-       
-        <div
-          role="tabpanel"
-          id="tech-carousel-panel"
-          aria-labelledby={`tech-tab-${activeTab}`}
-          className="flex flex-col gap-base"
-        >
+        <div className="flex flex-col gap-lg">
           <InfiniteMarqueeRow items={primaryRow} />
           {secondaryRow.length > 0 ? (
             <InfiniteMarqueeRow items={secondaryRow} reverse />

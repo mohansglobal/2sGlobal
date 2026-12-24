@@ -16,7 +16,7 @@ import {
   HIRE_US_BANNER_MEDIA,
   type HireStackCategoryId,
 } from "@/data/site-content";
-import { useWeb3Form } from "@/lib/web3forms";
+import { useContactForm } from "@/lib/contact-form";
 
 type StackFilter = "all" | HireStackCategoryId;
 
@@ -27,7 +27,7 @@ type StackFilter = "all" | HireStackCategoryId;
 export function HireUsSection() {
   const [activeFilter, setActiveFilter] = useState<StackFilter>("all");
   const [selectedStackIds, setSelectedStackIds] = useState<string[]>(["nextjs"]);
-  const { status, feedback, isSubmitting, handleSubmit, resetStatus } = useWeb3Form({
+  const { status, feedback, isSubmitting, handleSubmit, resetStatus } = useContactForm({
     subject: "2S Global — Talent Request (Hire Us)",
     successMessage:
       "Request received. Our delivery leads will share matching profiles shortly.",
@@ -61,7 +61,7 @@ export function HireUsSection() {
   return (
     <div className="bg-canvas">
       {/* Hero Header Banner */}
-      <section className="relative overflow-hidden min-h-[440px] flex items-end border-b border-hairline bg-ink">
+      <section className="relative overflow-hidden min-h-110 flex items-end border-b border-hairline bg-ink">
         <MediaPreview
           src={HIRE_US_BANNER_MEDIA.src}
           alt={HIRE_US_BANNER_MEDIA.alt}
@@ -73,7 +73,7 @@ export function HireUsSection() {
           className="absolute inset-0 bg-gradient-to-tr from-ink/95 via-ink/80 md:via-ink/70 to-ink/25"
           aria-hidden="true"
         />
-
+        
         <div className="relative z-10 w-full py-xxl">
           <div className="container-page">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-end">
