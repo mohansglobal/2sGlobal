@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { DETAILED_SERVICES } from "@/data/site-content";
 
 /**
- * 3-per-row horizontal split-card showcase of 8 distinct engineering services:
+ * 3-per-row horizontal split-card showcase of 9 distinct engineering services:
  * full-bleed visual on the left, structured writing and scope CTA on the right.
  */
 export function ServicesCatalogSection() {
@@ -42,8 +42,9 @@ export function ServicesCatalogSection() {
             return (
               <article
                 key={service.id}
+                id={service.id}
                 data-category={service.category}
-                className="group flex flex-col sm:flex-row rounded-xl bg-surface-card border border-hairline overflow-hidden transition-all duration-300 hover:border-primary/45 hover:shadow-md"
+                className="group scroll-mt-[96px] flex flex-col sm:flex-row rounded-xl bg-surface-card border border-hairline overflow-hidden transition-all duration-300 hover:border-primary/45 hover:shadow-md target:border-primary target:ring-2 target:ring-primary/20 target:shadow-md"
               >
                 {/* Left Full-Bleed Visual */}
                 <div className="relative h-[150px] sm:h-auto sm:w-[136px] shrink-0 overflow-hidden bg-canvas-deep border-b sm:border-b-0 sm:border-r border-hairline">

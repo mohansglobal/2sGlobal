@@ -30,19 +30,34 @@ export function Footer() {
               
           <div className="flex flex-col gap-sm">
             <h4 className="font-title text-title-sm text-ink">Services</h4>
-            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
+            <Link
+              href="/services#custom-software-development"
+              className="font-body text-body-sm text-body hover:text-ink"
+            >
               Custom Software
             </Link>
-            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
+            <Link
+              href="/services#ecommerce-application"
+              className="font-body text-body-sm text-body hover:text-ink"
+            >
               E-commerce Solutions
             </Link>
-            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
+            <Link
+              href="/services#mobile-apps-development"
+              className="font-body text-body-sm text-body hover:text-ink"
+            >
               Mobile &amp; ERP
             </Link>
-            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
+            <Link
+              href="/services#ai-machine-learning"
+              className="font-body text-body-sm text-body hover:text-ink"
+            >
               AI &amp; Machine Learning
             </Link>
-            <Link href="/services" className="font-body text-body-sm text-body hover:text-ink">
+            <Link
+              href="/services#dedicated-engineering-teams"
+              className="font-body text-body-sm text-body hover:text-ink"
+            >
               Staff Augmentation
             </Link>
             <Link href="/hire-us" className="font-body text-body-sm text-body hover:text-ink">
